@@ -242,6 +242,29 @@ body[data-scherm=overzicht] .balk .b{padding:8px 14px;line-height:1.25;white-spa
 html{scroll-behavior:auto}
 *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+/* ultrawide: grotere foto, breder paneel en de keuzes naast elkaar */
+@media screen and (min-width:2000px) and (min-aspect-ratio:12/5){
+:root{--hoog:max(280px,calc(100vh - var(--kop) - 89px - 116px));--foto:min(62vw,calc(var(--hoog)*2));--paneel:clamp(740px,34vw,1160px);--tussen:clamp(40px,2.6vw,88px)}
+.kop .w,.werk.w,.balk .w,main .w,.voet .w{max-width:calc(var(--foto) + var(--tussen) + var(--paneel) + 2*var(--rand))}
+.werk{grid-template-columns:var(--foto) minmax(0,1fr);gap:var(--tussen)}
+.beeld{aspect-ratio:auto;height:calc(var(--foto)/2);max-height:none}
+.keuzes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#paneel-overzicht{columns:2;column-gap:clamp(32px,2.4vw,72px)}
+#paneel-overzicht .tussenkop{break-before:column;margin-top:0;padding-top:6px}
+#paneel-overzicht .rij .naam,.pil .naam{white-space:normal}
+#paneel-overzicht .rij,#paneel-overzicht .totaal,#paneel-overzicht .lease{break-inside:avoid}
+}
+@media screen and (min-width:2900px) and (min-height:1100px) and (min-aspect-ratio:12/5){
+.paneel{zoom:1.16}
+:root{--kop:88px}
+.kop .logo{height:32px}
+.stappen button,.aanzichten button,.kop .dealer{font-size:17px}
+.balk .num{font-size:35px}
+.balk .sm{font-size:15px}
+.balk .regel{max-width:380px}
+.balk .b{min-height:56px;font-size:17px}
+}
+/* einde ultrawide */
 </style>
 </head>
 <body data-scherm="stappen">

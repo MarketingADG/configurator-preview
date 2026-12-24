@@ -401,6 +401,37 @@ body>*:not(#offerte){display:none!important}
 .blad{box-shadow:none;break-after:page;break-inside:avoid}
 .blad:last-child{break-after:auto}
 }
+/* ultrawide: de auto blijft heel in beeld, het paneel wordt breder en de keuzes staan naast elkaar */
+@media screen and (min-width:2000px) and (min-aspect-ratio:12/5){
+:root{--vol:max(420px,calc(100vh - var(--kop) - var(--balk)));--foto:min(64vw,calc(var(--vol)*2.1));--zij:max(0px,calc((100vw - var(--foto) - 1400px)/2))}
+.kop,.balk,.obalk{padding-left:calc(var(--zij) + var(--rand));padding-right:calc(var(--zij) + var(--rand))}
+body:not([data-stap=accessoires]) .werk{grid-template-columns:var(--foto) minmax(0,1fr);padding:0 var(--zij)}
+body:not([data-stap=accessoires]) .paneel{padding-top:clamp(28px,6vh,84px)}
+.keuzes:has(.kaartje){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.optie:has(.kaartje),.vak.kaartje{height:100%}
+.vak.kaartje{align-content:start}
+.cijfers{grid-template-columns:repeat(3,auto);justify-content:space-between}
+.keuzes:not(:has(.kaartje)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;border:0;background:none}
+.keuzes:not(:has(.kaartje)) .optie{border:0}
+.keuzes:not(:has(.kaartje)) .vak{height:100%;min-height:92px;padding:16px 22px;border:1px solid var(--lijn);border-radius:var(--h);background:#fff;transition:border-color .25s,box-shadow .25s}
+.keuzes:not(:has(.kaartje)) .optie:hover .vak{border-color:#7a8080}
+.keuzes:not(:has(.kaartje)) input:checked+.vak{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.staal{width:88px;height:54px}
+.lijst .staal{width:28px;height:17px}
+@media(max-width:2899px){.vak.kaartje{gap:0 12px;padding:20px 18px}.cijfers i{font-size:13px}.cijfers b{font-size:17px}.staal{width:64px;height:44px}.keuzes:not(:has(.kaartje)) .vak{gap:14px;padding:14px 18px}}
+/* twee rijen accessoires passen samen in beeld */
+body[data-stap=accessoires] .paneel{max-width:clamp(1400px,calc((var(--vol) - 330px)*3 + 190px),2560px)}
+}
+@media screen and (min-width:2900px) and (min-height:1100px) and (min-aspect-ratio:12/5){
+body:not([data-stap=accessoires]) .paneel,.gegevens .binnen{zoom:1.16}
+:root{--kop:88px;--balk:98px}
+.kop .logo{height:36px}
+.stappen button,.aanzichten button,.kop .test{font-size:17px}
+.balk .num{font-size:33px}
+.balk .lab{font-size:16px}
+.balk .b{min-height:58px;font-size:18px}
+}
+/* einde ultrawide */
 </style>
 </head>
 <body data-stap="uitvoering">
