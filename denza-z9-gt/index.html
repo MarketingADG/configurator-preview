@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>Stel uw Denza Z9 GT samen | ADG Groningen Denza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500&family=Montserrat:wght@400;500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#1a1d25;--night:#121620;--blue:#193f89;--soft:#d5deee;--mist:#f5f7fa;--line:#c2c8d3;--rule:#343a47;--accent:#2a67cf;--rand:clamp(20px,3.2vw,56px);--kop:72px;--balk:89px;--onder:0px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;background:#fff;color:var(--ink);font:400 16px/1.65 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left}
+body[data-scherm=stappen]{--onder:var(--balk)}
+h1,h2,h3,.num{margin:0;font-family:Archivo,Montserrat,Arial,sans-serif;font-stretch:125%;font-weight:500;letter-spacing:-.01em;color:inherit}
+h1:focus,h2:focus{outline:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.w{width:100%;max-width:2000px;margin:0 auto;padding:0 var(--rand)}
+.sm{font-size:13px;line-height:1.5}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.nw{white-space:nowrap}
+
+/* knoppen */
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border:1px solid transparent;border-radius:8px;font:500 15px/22px Montserrat,Arial,sans-serif;letter-spacing:-.15px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.b:focus-visible,.tekstknop:focus-visible,.stappen button:focus-visible,.aanzichten button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.b-b{background:var(--blue);color:#fbfcfc}
+@media(hover:hover){.b-b:hover{background:var(--soft);color:var(--blue)}}
+.b-s{background:var(--soft);color:var(--blue)}
+@media(hover:hover){.b-s:hover{background:var(--blue);color:#fbfcfc}}
+.b[aria-disabled=true]{cursor:default;background:var(--soft);color:var(--blue)}
+.tekstknop{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:4px;background:none;font:500 14px/22px Montserrat,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.tekstknop:hover{color:var(--blue)}
+
+/* kop */
+.kop .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:var(--kop)}
+.kop .logo{width:auto;height:26px}
+.kop .dealer{justify-self:end;white-space:nowrap}
+.stappen ol{display:flex;gap:clamp(8px,2vw,36px)}
+.stappen button{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;border-radius:4px;background:none;font:400 14px/22px Montserrat,Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:color .3s}
+.stappen button::after{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.stappen button:hover{color:var(--blue)}
+.stappen button[aria-current]{font-weight:500;color:var(--blue)}
+.stappen button[aria-current]::after{transform:scaleX(1)}
+.stappen .nr{margin-right:7px;font-family:Archivo,Montserrat,Arial,sans-serif;font-stretch:125%;font-weight:500}
+body[data-scherm=bedankt] .stappen{visibility:hidden}
+
+/* werkvlak: beeld links, paneel rechts */
+main{flex:1 0 auto;width:100%;padding-bottom:var(--onder)}
+.werk{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29vw,440px);gap:clamp(24px,3.2vw,60px);align-items:start;align-content:center;padding-top:8px;padding-bottom:clamp(24px,3vw,40px)}
+body[data-scherm=stappen] .werk{min-height:calc(100vh - var(--kop) - var(--balk))}
+.podium{position:sticky;top:16px;min-width:0}
+.beeld{position:relative;width:100%;aspect-ratio:16/9;max-height:max(280px,calc(100vh - var(--kop) - var(--onder) - 116px));overflow:hidden;border-radius:16px;background:var(--mist)}
+.laag{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease}
+.laag.zicht{opacity:1}
+.laag[data-soort=spiegel]{object-position:50% 22%}
+.aanzichten{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.aanzichten button{min-height:44px;padding:0 18px;border:0;border-radius:100px;background:none;font:400 14px/22px Montserrat,Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s,color .3s}
+.aanzichten button:hover{background:var(--mist)}
+.aanzichten button[aria-pressed=true]{background:var(--soft);color:var(--blue);font-weight:500}
+
+.paneel{min-width:0}
+.paneel h1,.paneel h2{font-size:clamp(26px,2.3vw,34px);line-height:1.15;text-wrap:balance}
+.teller{margin-bottom:10px}
+.toelichting{margin-top:12px;font-size:15px;line-height:1.6}
+.regel-mobiel{display:none}
+
+/* keuzes */
+.keuzes{display:grid;gap:8px;min-width:0;margin:clamp(20px,2.2vw,28px) 0 0;padding:0;border:0}
+.optie{position:relative;display:block}
+.optie input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pil{display:flex;align-items:center;gap:14px;min-height:50px;padding:5px 22px 5px 5px;border:1px solid var(--line);border-radius:100px;background:#fff;font-size:15px;line-height:1.35;transition:background-color .3s,border-color .3s,box-shadow .3s}
+.optie:hover .pil{border-color:var(--ink)}
+.optie input:checked+.pil{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--mist)}
+.optie input:focus-visible+.pil{outline:2px solid var(--accent);outline-offset:3px}
+.staal{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--mist);outline:1px solid #0000001f;outline-offset:-1px}
+.pil .naam{font-weight:500;white-space:nowrap}
+.pil .meer{margin-left:auto;font-size:14px;white-space:nowrap}
+.keuzes.ruim .pil{min-height:62px}
+.keuzes.ruim .staal{width:50px;height:50px}
+.keuzes.groot .pil{min-height:84px;padding:7px 26px 7px 7px;gap:18px}
+.keuzes.groot .staal{width:68px;height:68px}
+.keuzes.ruim .tekst,.keuzes.groot .tekst{display:flex;flex-direction:column;min-width:0}
+.keuzes.ruim .meer,.keuzes.groot .meer{margin-left:0}
+
+/* prijsbalk */
+.balk{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line)}
+.balk .w{display:flex;align-items:center;gap:clamp(12px,2vw,32px);min-height:88px}
+.balk .prijs{display:flex;flex-direction:column}
+.balk .num{font-size:30px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.balk .regel{max-width:300px}
+.balk .knoppen{display:flex;gap:12px;margin-left:auto}
+.balk .kort{display:none}
+.balk.uit{display:none}
+
+/* overzicht */
+.rijen{margin-top:clamp(20px,2.2vw,28px);border-top:1px solid var(--line)}
+.rij{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"wat knop" "naam bedrag";column-gap:16px;align-items:baseline;padding:12px 0 13px;border-bottom:1px solid var(--line)}
+.rij .wat{grid-area:wat;font-size:13px;line-height:22px}
+.rij .tekstknop{grid-area:knop;justify-self:end;margin:-11px 0;padding-left:16px}
+.rij .naam{grid-area:naam;font-weight:500;white-space:nowrap}
+.rij .bedrag{grid-area:bedrag;justify-self:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rij.basis{grid-template-areas:"naam bedrag";padding:16px 0}
+.totaal{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:20px}
+.totaal .num{font-size:clamp(28px,2.4vw,34px);line-height:1.15;white-space:nowrap}
+.totaal span:first-child,.lease span:first-child{font-weight:500}
+.paneel .regel{margin-top:6px}
+.lease{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.lease .num{font-size:19px;line-height:1.3;white-space:nowrap}
+.paneel .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.paneel .bs .b{flex:1 1 auto}
+
+/* aanvraag */
+.aanvraag{background:var(--mist);padding:clamp(56px,8vw,112px) 0;scroll-margin-top:0}
+.veld+.veld{margin-top:20px}
+.veld label{display:block;margin-bottom:8px;font-size:15px;font-weight:500;line-height:22px}
+.veld input{display:block;width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;font:400 16px/26px Montserrat,Arial,sans-serif;color:var(--ink);transition:border-color .3s}
+.veld input:hover{border-color:var(--ink)}
+.veld input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--blue)}
+.veld input[aria-invalid=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fout{margin-top:8px;font-size:14px;line-height:1.5;font-weight:500}
+.formulier .b{width:100%;margin-top:28px}
+.melding{margin-top:20px;padding:16px 18px;border:1px solid var(--ink);border-radius:8px;background:#fff;font-size:15px;line-height:1.55}
+.privacy{margin-top:16px}
+.klaar{font-size:17px}
+
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;align-items:start}
+.twee .veld+.veld{margin-top:0}
+.vink{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:16px;font-size:15px;line-height:1.45;cursor:pointer}
+.vink input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue);cursor:pointer}
+.vink input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#inruil-velden{margin-top:12px}
+#kenteken{text-transform:uppercase}
+.formulier .b{margin-top:20px;white-space:normal;text-align:center;text-wrap:balance}
+#reviews ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.2vw,56px)}
+#reviews li{padding-top:20px;border-top:1px solid var(--line)}
+#reviews blockquote{margin:0;font-size:16px;line-height:1.6}
+#reviews blockquote::before{content:"\201C"}#reviews blockquote::after{content:"\201D"}
+#reviews li p{margin-top:12px;font-size:14px;line-height:1.5}
+#reviews li b{font-weight:500}
+
+/* overzicht: eerst het formulier, daaronder de samenstelling */
+.uwauto{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-weight:500}
+.uwauto{scroll-margin-top:12px}
+.uwauto .num{font-size:24px;line-height:1.2;white-space:nowrap}
+#formplek{margin-top:18px}
+.paneel .tussenkop{margin-top:36px;font-size:20px}
+.tussenkop+.rijen{margin-top:14px}
+.waarom{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px 48px;margin-top:28px}
+.waarom li{position:relative;padding:5px 0 5px 32px;font-size:15px;font-weight:500}
+.waarom li::before{content:"";position:absolute;left:3px;top:11px;width:15px;height:8px;border:solid #188038;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.cijfer{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:start;gap:6px 12px}
+.cijfer .g{width:32px;height:32px}
+.cijfer b{font:500 32px/1 Archivo,sans-serif;font-stretch:125%}
+.cijfer .ster{display:flex;gap:2px}
+.cijfer .ster svg{width:22px;height:22px;fill:#fbbc04}
+.cijfer .uit{grid-column:1/-1;font-size:14px;font-weight:500}
+
+/* bedankt */
+#paneel-bedankt p{margin-top:16px}
+#paneel-bedankt .test{padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--mist)}
+#paneel-bedankt address{margin-top:20px;font-style:normal}
+#paneel-bedankt address b{display:block;font-weight:500}
+
+/* voet */
+.voet{background:var(--night);color:#fff;padding:clamp(32px,4vw,48px) 0}
+.voet .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;max-width:1560px}
+.voet .logo{width:auto;height:26px}
+.voet p{font-size:14px;line-height:1.6}
+.voet a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.voet a:hover{text-decoration:underline;text-underline-offset:4px}
+body[data-scherm=stappen] .voet{display:none}
+
+@media(max-width:959px){
+:root{--kop:56px;--balk:73px}
+.kop .w{grid-template-columns:1fr auto;grid-template-rows:52px;row-gap:0;min-height:0}
+.kop .logo{height:22px}
+.stappen{grid-column:1/-1;grid-row:2;margin:0 calc(var(--rand)*-1);padding:0 var(--rand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stappen ol{justify-content:space-between;gap:4px}
+.stappen button{justify-content:center;min-width:44px;font-size:13px;padding:0 2px}
+.stappen button::after{left:2px;right:2px;bottom:0}
+.stappen .nr{margin-right:5px}
+body[data-scherm=bedankt] .stappen{display:none}
+.werk,body[data-scherm=stappen] .werk{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0}
+.paneel{order:1}
+.waarom{order:2;margin:0;padding:0 var(--rand) 40px}
+.podium{display:contents}
+.beeld{width:min(100%,calc(62vh*16/9));max-height:none;margin:0 auto;border-radius:0}
+.aanzichten{gap:2px;margin-top:8px;padding:0 calc(var(--rand) - 8px)}
+.aanzichten button{padding:0 13px;font-size:13px}
+.paneel{padding:18px var(--rand) 28px}
+.paneel h1,.paneel h2{font-size:clamp(24px,5vw,30px)}
+.teller{margin-bottom:6px}
+.keuzes{grid-template-columns:1fr 1fr;margin-top:18px}
+.regel-mobiel{display:block;margin-top:20px}
+.balk .w{min-height:72px;gap:10px}
+.balk .regel{display:none}
+.balk .num{font-size:22px}
+.balk .knoppen{gap:8px}
+.balk .b{padding:12px 20px}
+#reviews ul{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:959px) and (min-height:620px){
+body[data-scherm=stappen] .beeld{position:sticky;top:0;z-index:5}
+}
+@media(max-width:699px){
+.keuzes{grid-template-columns:1fr;gap:6px}
+.pil{min-height:48px;padding:4px 18px 4px 4px;gap:12px}
+.keuzes.ruim .pil{min-height:60px}
+.keuzes.groot .pil{min-height:76px;padding:6px 20px 6px 6px;gap:14px}
+.keuzes.groot .staal{width:62px;height:62px}
+.balk .lang{display:none}
+.balk .kort{display:inline}
+.balk .num{font-size:20px}
+.balk .b{padding:12px 18px}
+body[data-scherm=overzicht] .balk .b{font-size:15px}
+.paneel .bs .b{width:100%}
+.rij{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"wat bedrag knop" "naam naam naam"}
+.rij.basis{grid-template-columns:minmax(0,1fr) auto}
+.voet .w{flex-direction:column;align-items:flex-start}
+.twee{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:389px){
+body[data-scherm=overzicht] .balk .b{padding:12px 14px}
+}
+@media(max-width:359px){
+.stappen button{min-width:0;font-size:12px}
+.stappen .nr{margin-right:3px}
+.balk #vorige{display:none}
+body[data-scherm=overzicht] .balk .b{padding:8px 14px;line-height:1.25;white-space:normal}
+.pil .naam,.rij .naam{white-space:normal}
+.kop .dealer{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body data-scherm="stappen">
+
+<header class="kop"><div class="w">
+<img class="logo" src="beeld/denza-logo-liggend-blauw.png" width="121" height="26" alt="Denza">
+<nav class="stappen" aria-label="Stappen"><ol id="stappenlijst"></ol></nav>
+<p class="dealer sm" id="dealer"></p>
+</div></header>
+
+<main id="inhoud">
+<div class="werk w">
+<div class="podium">
+<div class="beeld" id="beeld" role="img" aria-label="Denza Z9 GT"></div>
+<div class="aanzichten" id="aanzichten" role="group" aria-label="Aanzicht"></div>
+<div class="waarom" id="waarom" hidden>
+<ul>
+<li>Uw Z9&nbsp;GT in de lak, het leer en de velgen die u koos</li>
+<li>De totaalprijs met al uw opties</li>
+<li>Gratis inruilvoorstel voor uw huidige auto, als u dat wilt</li>
+</ul>
+<p class="cijfer" id="score"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><b id="review-score"></b><span class="ster" role="img" id="review-sterren"></span><span class="uit" id="review-aantal"></span></p>
+</div>
+</div>
+
+<section class="paneel" id="paneel-stappen" aria-labelledby="stap-kop">
+<h1 class="vh">Stel uw Denza Z9&nbsp;GT samen</h1>
+<p class="sm teller" id="teller"></p>
+<h2 id="stap-kop" tabindex="-1"></h2>
+<p class="toelichting" id="toelichting"></p>
+<form id="keuzeformulier" novalidate></form>
+<p class="sm regel-mobiel" data-vul="prijsregel"></p>
+</section>
+
+<section class="paneel" id="paneel-overzicht" aria-labelledby="overzicht-kop" hidden>
+<h1 id="overzicht-kop" tabindex="-1">Ontvang uw <span class="nw">3D-ontwerp</span> en prijsindicatie</h1>
+<p class="toelichting">Binnen 3 minuten in uw mail.</p>
+<p class="uwauto"><span id="mijn-auto"></span><span class="num" id="mijn-prijs"></span></p>
+<div id="formplek">
+<form class="formulier" id="formulier" novalidate>
+<div class="veld">
+<label for="naam">Naam</label>
+<input id="naam" name="naam" type="text" autocomplete="name" autocapitalize="words" required aria-required="true">
+<p class="fout" id="naam-fout" hidden></p>
+</div>
+<div class="twee">
+<div class="veld">
+<label for="email">E-mailadres</label>
+<input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-required="true">
+<p class="fout" id="email-fout" hidden></p>
+</div>
+<div class="veld">
+<label for="telefoon">Telefoonnummer</label>
+<input id="telefoon" name="telefoon" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true">
+<p class="fout" id="telefoon-fout" hidden></p>
+</div>
+</div>
+<label class="vink"><input type="checkbox" id="inruil" aria-controls="inruil-velden"><span>Ik wil ook een gratis inruilvoorstel voor mijn huidige auto</span></label>
+<div class="twee" id="inruil-velden" hidden>
+<div class="veld">
+<label for="kenteken">Kenteken</label>
+<input id="kenteken" name="kenteken" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10">
+<p class="fout" id="kenteken-fout" hidden></p>
+</div>
+<div class="veld">
+<label for="kmstand">Kilometerstand</label>
+<input id="kmstand" name="kmstand" type="text" inputmode="numeric" autocomplete="off" maxlength="10">
+<p class="fout" id="kmstand-fout" hidden></p>
+</div>
+</div>
+<button type="submit" class="b b-b" id="verstuur"></button>
+<p class="melding" id="verstuur-fout" role="alert" hidden></p>
+<p class="sm privacy">We gebruiken uw gegevens alleen voor uw aanvraag.<span id="privacy" hidden> Lees in onze <a id="privacy-link" target="_blank" rel="noopener">privacyverklaring</a> hoe we met uw gegevens omgaan.</span></p>
+</form>
+<p class="klaar" id="al-verstuurd" hidden>Uw 3D-ontwerp en prijsindicatie zijn onderweg naar uw mail. Daarna bellen we u om een kennismaking in Groningen in te plannen.</p>
+</div>
+<h2 class="tussenkop">Uw samenstelling</h2>
+<ul class="rijen" id="rijen"></ul>
+<p class="totaal"><span>Totaalprijs</span><span class="num" id="totaal"></span></p>
+<p class="sm regel" data-vul="prijsregel"></p>
+<p class="lease"><span>Lease-indicatie</span><span class="num" id="lease"></span></p>
+<p class="sm regel" id="lease-uitleg"></p>
+</section>
+
+<section class="paneel" id="paneel-bedankt" aria-labelledby="bedankt-kop" hidden>
+<h1 id="bedankt-kop" tabindex="-1"></h1>
+<p id="bedankt-tekst"></p>
+<p class="sm test" id="bedankt-test" hidden>Dit is de testversie. Er is niets verstuurd.</p>
+<ul class="rijen"><li class="rij basis"><span class="naam" id="bedankt-auto"></span><span class="bedrag" id="bedankt-totaal"></span></li></ul>
+<address id="bedankt-adres"></address>
+<div class="bs"><a class="b b-b" id="bedankt-bel"></a><button type="button" class="b b-s" id="bedankt-terug">Terug naar uw samenstelling</button></div>
+</section>
+</div>
+
+<section class="aanvraag" id="reviews" aria-label="Google-reviews van klanten" hidden><div class="w">
+<ul id="review-lijst"></ul>
+</div></section>
+</main>
+
+<div class="balk" id="balk" role="region" aria-label="Prijs en volgende stap"><div class="w">
+<p class="prijs"><span class="sm">Uw Z9&nbsp;GT</span><span class="num" id="prijs" aria-hidden="true"></span><span class="vh" id="prijs-tekst"></span></p>
+<p class="sm regel" data-vul="prijsregel"></p>
+<div class="knoppen">
+<button type="button" class="b b-s" id="vorige">Vorige</button>
+<button type="button" class="b b-b" id="volgende"><span class="lang"></span><span class="kort"></span></button>
+</div>
+</div></div>
+
+<footer class="voet"><div class="w">
+<img class="logo" src="beeld/denza-logo-liggend-wit.png" width="121" height="26" alt="Denza" loading="lazy">
+<p id="voet-adres"></p>
+</div></footer>
+
+<div class="vh" id="live" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   INSTELLINGEN
+   Alles wat je zonder programmeur kunt aanpassen staat in dit blok.
+   Verander alleen de tekst tussen aanhalingstekens en de getallen.
+   Bedragen zijn hele euro's inclusief btw, zonder punt of euroteken.
+   ===================================================================== */
+const CONFIG = {
+
+  // Het model en de prijs zonder opties.
+  model: "Denza Z9 GT AWD-EV",
+  basisprijs: 117190,
+
+  // De regel die onder elke prijs staat.
+  prijsregel: "Adviesprijs inclusief btw. Leverings- en inschrijvingskosten niet inbegrepen.",
+
+  // De vier keuzes, in de volgorde waarin de bezoeker ze maakt.
+  // De eerste optie van elke lijst is de beginstand.
+  // "id" is het stukje bestandsnaam van de foto's in de map beeld/.
+  // Laat een id staan zoals hij is, tenzij de foto's ook een andere naam krijgen.
+  // "meerprijs: 0" betekent dat de optie bij de prijs is inbegrepen.
+  stappen: [
+    {
+      id: "lak", naam: "Lakkleur", kort: "Lak",
+      kop: "Kies uit zeven lakkleuren",
+      toelichting: "Sandstone Silver en Obsidian zitten bij de prijs in.",
+      opties: [
+        { id: "sandstone-silver",   naam: "Sandstone Silver",   meerprijs: 0 },
+        { id: "obsidian",           naam: "Obsidian",           meerprijs: 0 },
+        { id: "midnight-blue",      naam: "Midnight Blue",      meerprijs: 2500 },
+        { id: "emerald-green",      naam: "Emerald Green",      meerprijs: 2500 },
+        { id: "dolomite-slate",     naam: "Dolomite Slate",     meerprijs: 2500 },
+        { id: "matte-copper",       naam: "Matte Copper",       meerprijs: 4500 },
+        { id: "matte-shadow-black", naam: "Matte Shadow Black", meerprijs: 4500 }
+      ]
+    },
+    {
+      id: "leer", naam: "Leer", kort: "Leer",
+      kop: "Kies uit drie kleuren leer",
+      toelichting: "Alle drie zitten bij de prijs in.",
+      opties: [
+        { id: "full-black",                naam: "Full Black",                    meerprijs: 0 },
+        { id: "dark-chocolate-red-velvet", naam: "Dark Chocolate met Red Velvet", meerprijs: 0 },
+        { id: "dark-chocolate-perg-beige", naam: "Dark Chocolate met Perg Beige", meerprijs: 0 }
+      ]
+    },
+    {
+      id: "velgen", naam: "Velgen", kort: "Velgen",
+      kop: "Rijdt u op 20 of 21 inch?",
+      toelichting: "Beide velgen hebben gele remklauwen.",
+      opties: [
+        { id: "20", naam: "20 inch 6-spaaks",    meerprijs: 0 },
+        { id: "21", naam: "21 inch multispaaks", meerprijs: 2500 }
+      ]
+    },
+    {
+      id: "spiegels", naam: "Buitenspiegels", kort: "Spiegels",
+      kop: "Reguliere of digitale buitenspiegels?",
+      toelichting: "Digitale buitenspiegels filmen met camera's. Het beeld ziet u op een scherm in het portier.",
+      opties: [
+        { id: "gewoon",   naam: "Reguliere buitenspiegels",   meerprijs: 0 },
+        { id: "digitaal", naam: "Digitale buitenspiegels", meerprijs: 1600 }
+      ]
+    }
+  ],
+
+  // Lease-indicatie. Zolang hier null staat, toont de pagina "€ [X] per maand".
+  // Is het tarief bekend, vervang null dan door bijvoorbeeld:
+  //   lease: { looptijdMaanden: 60, rentePerJaar: 6.9, restwaardeProcent: 40 },
+  // looptijdMaanden   = aantal maanden dat de lease loopt
+  // rentePerJaar      = rente in procenten per jaar (punt als komma: 6.9)
+  // restwaardeProcent = deel van de totaalprijs dat aan het eind overblijft als slottermijn
+  // De pagina rekent het maandbedrag uit over de totaalprijs inclusief btw.
+  lease: null,
+
+  // De tekst op de knop onder het formulier.
+  knoptekst: "Ontvang uw 3D-ontwerp en prijsindicatie",
+
+  // Google-reviews van ADG BYD (beide vestigingen samen: 128 + 298).
+  // Geteld op 21-12-2026. Werk score en aantal bij als de telling verandert.
+  // De citaten zijn letterlijk overgenomen uit reviews van klanten in Groningen.
+  reviews: {
+    score: "4,9", aantal: 426, van: "ADG BYD",
+    citaten: [
+      { tekst: "Vanaf het begin van ons contact tot aan de oplevering door Ephrem was alles perfect geregeld. Een zeer vriendelijke en persoonlijke ontvangst.", naam: "Mirjam O.", bij: "kocht een BYD DOLPHIN SURF" },
+      { tekst: "De showroom is prachtig. Supervriendelijk personeel. Alles liep op rolletjes.", naam: "Raoul L.", bij: "kocht een BYD SEAL U DM-i" },
+      { tekst: "Inplannen van de afspraak ging super makkelijk en mensen zijn zeer vriendelijk.", naam: "Peter V.", bij: "reed proef in een BYD SEAL U DM-i" }
+    ]
+  },
+
+  // Het adres waar het formulier naartoe gaat (begint met https://).
+  // Zolang dit leeg is, verstuurt de pagina niets en staat op het bedankscherm
+  // dat dit de testversie is.
+  formulierAdres: "",
+
+  // Het adres van de privacyverklaring. Zolang hier "[X]" staat, toont de
+  // pagina de regel met de link niet.
+  privacyAdres: "[X]",
+
+  // Meten via Google Tag Manager.
+  // De code laadt alleen op adggroep.nl en alles wat daaronder valt. Open je de
+  // pagina lokaal, dan gaat er dus niets naar Analytics, Google Ads of Meta.
+  // formulierSoort bepaalt welke conversie telt: "quotation" is offerte,
+  // "test_drive" is proefrit. Dat zijn de vaste namen uit de container.
+  meten: {
+    gtm: "GTM-NBSGW2V2",
+    domein: "adggroep.nl",
+    webspace: "adg-denza",
+    formulierNaam: "configurator - denza z9 gt",
+    formulierSoort: "quotation",
+    auto: {
+      item_id: "denza-z9-gt-awd-ev", item_brand: "denza", item_model: "z9 gt", item_type: "awd-ev",
+      item_fuel_type: "electric", item_transmission: "automatic", item_condition: "new", item_category: "car",
+      affiliation: "adg groningen denza", currency: "EUR"
+    }
+  },
+
+  // De vestiging die op de pagina staat.
+  vestiging: {
+    naam: "ADG Groningen Denza",
+    straat: "Koldingweg 29",
+    plaats: "9723 HL Groningen",
+    telefoon: "050 549 5060",     // zoals je het leest
+    telefoonLink: "+31505495060"  // zoals een telefoon het belt
+  }
+};
+/* ===== Einde instellingen. Hieronder staat de werking van de pagina. ===== */
+
+(function () {
+"use strict";
+
+const STAPPEN = CONFIG.stappen;
+const NB = "\u00a0";
+const $ = (id) => document.getElementById(id);
+const rustig = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Knoptekst waarin een woord met een streepje, zoals 3D-ontwerp, niet afbreekt.
+const knopHtml = () => "<span>" + esc(CONFIG.knoptekst).replace(/\S+-\S+/g, '<span class="nw">$&</span>') + "</span>";
+const vast = (t) => esc(t).replace(/ /g, "&nbsp;");
+
+/* Welke foto's horen bij welke stap. soort + nr wijzen het bestand aan. */
+const AANZICHTEN = {
+  lak: [
+    { naam: "Schuin voor", soort: "auto", nr: 1 },
+    { naam: "Zijkant", soort: "auto", nr: 2 },
+    { naam: "Voorkant", soort: "auto", nr: 3 },
+    { naam: "Achterkant", soort: "auto", nr: 4 }
+  ],
+  leer: [
+    { naam: "Dashboard", soort: "interieur", nr: 1 },
+    { naam: "Voorstoelen", soort: "interieur", nr: 2 },
+    { naam: "Achterbank", soort: "interieur", nr: 3 }
+  ],
+  velgen: [
+    { naam: "Voorwiel", soort: "velg", nr: 1 },
+    { naam: "Dichtbij", soort: "velg", nr: 2 },
+    { naam: "Zijkant", soort: "auto", nr: 2 }
+  ],
+  spiegels: [
+    { naam: "Spiegel", soort: "spiegel", nr: 1 },
+    { naam: "Schuin voor", soort: "auto", nr: 1 },
+    { naam: "Voorkant", soort: "auto", nr: 3 }
+  ],
+  overzicht: [
+    { naam: "Schuin voor", soort: "auto", nr: 1 },
+    { naam: "Zijkant", soort: "auto", nr: 2 },
+    { naam: "Achterkant", soort: "auto", nr: 4 },
+    { naam: "Interieur", soort: "interieur", nr: 2 }
+  ]
+};
+const STAALMAP = { lak: "lak", leer: "leer", velgen: "velg", spiegels: "spiegel" };
+const VORM = { lak: "", leer: "ruim", velgen: "groot", spiegels: "groot" };
+
+/* ---------- toestand ---------- */
+const staat = { scherm: "stappen", stap: 0, keuze: {}, aanzicht: { overzicht: 0 }, vanOverzicht: false, verstuurd: false, bezig: false, geprobeerd: false };
+STAPPEN.forEach((s) => { staat.keuze[s.id] = s.opties[0].id; staat.aanzicht[s.id] = 0; });
+
+const optie = (stapId, id) => STAPPEN.find((s) => s.id === stapId).opties.find((o) => o.id === id);
+const gekozen = (stapId) => optie(stapId, staat.keuze[stapId]);
+const totaal = () => CONFIG.basisprijs + STAPPEN.reduce((som, s) => som + gekozen(s.id).meerprijs, 0);
+const euro = (n) => "\u20ac" + NB + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const meerprijsTekst = (n, plus) => (n > 0 ? (plus ? "+" + NB : "") + euro(n) : "inbegrepen");
+
+function leasePerMaand(bedrag) {
+  const l = CONFIG.lease;
+  if (!l) return null;
+  const n = Number(l.looptijdMaanden), rente = Number(l.rentePerJaar), rw = Number(l.restwaardeProcent);
+  if (!(n > 0) || !(rente >= 0) || !(rw >= 0 && rw < 100)) return null;
+  // Annuïteit met slottermijn: vaste maandbedragen, aan het eind blijft de restwaarde open.
+  const rest = bedrag * rw / 100, i = rente / 100 / 12;
+  const maand = i === 0 ? (bedrag - rest) / n : (bedrag - rest / Math.pow(1 + i, n)) * i / (1 - Math.pow(1 + i, -n));
+  return Math.round(maand);
+}
+
+/* ---------- meten ----------
+   Zelfde namen als de rest van adggroep.nl: page, view_item, form, purchase.
+   De keuzestappen heten configurator_..., want op "form" met stap 1 of 2 staan
+   in de container Google Ads-conversies.
+   Naam, e-mail, telefoon, kenteken en kilometerstand gaan nooit de dataLayer in. */
+window.dataLayer = window.dataLayer || [];
+const METEN = CONFIG.meten;
+const gemeten = {};
+const meet = (event, gegevens) => { if (METEN) window.dataLayer.push(Object.assign({ event: event }, gegevens)); };
+const eenmaal = (event, gegevens) => { if (!gemeten[event]) { gemeten[event] = true; meet(event, gegevens); } };
+const autoNu = () => [Object.assign({}, METEN.auto, { item_color: gekozen("lak").naam.toLowerCase(), catalog_price: CONFIG.basisprijs, sale_price: totaal() })];
+const formulierNu = (stap, naam) => ({
+  form_id: "configurator-" + METEN.auto.item_id, form_name: METEN.formulierNaam, form_step_name: naam,
+  form_category: METEN.formulierSoort, form_priority: "primary", form_type: "in_page", form_step: stap,
+  form_cta: CONFIG.knoptekst.toLowerCase(), form_vp: "/form/" + METEN.formulierSoort + "/" + METEN.formulierNaam + "/" + stap,
+  items: autoNu()
+});
+const configuratieNu = () => {
+  const uit = { configurator_model: METEN.auto.item_model, configurator_total_price: totaal() };
+  STAPPEN.forEach((s) => { uit["configurator_" + s.id] = staat.keuze[s.id]; });
+  return uit;
+};
+let stapGemeten = "";
+function meetScherm() {
+  if (!METEN || staat.scherm === "bedankt") return;
+  const klaar = staat.scherm === "overzicht", naam = klaar ? "overzicht" : STAPPEN[staat.stap].id;
+  if (naam === stapGemeten) return;
+  stapGemeten = naam;
+  meet("configurator_step", Object.assign({ configurator_step: "step-" + (klaar ? STAPPEN.length + 1 : staat.stap + 1), configurator_step_name: naam }, configuratieNu()));
+  if (klaar) eenmaal("configurator_complete", configuratieNu());
+}
+function startMeten() {
+  if (!METEN) return;
+  const host = location.hostname, opSite = host === METEN.domein || host.endsWith("." + METEN.domein);
+  if (METEN.gtm && opSite && !new URLSearchParams(location.search).has("no-analytics")) {
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(METEN.gtm);
+    document.head.appendChild(s);
+  }
+  meet("page", {
+    page_type: "configurator", page_category: "other", dealer_name: "adg groep", webspace: METEN.webspace,
+    environment: opSite ? "live" : "test", timestamp: new Date().toISOString(),
+    page_layout: window.innerWidth < 768 ? "mobile" : "desktop", platform: "web", page_language: "nl"
+  });
+  meet("view_item", { items: autoNu() });
+  meetScherm();
+}
+
+/* ---------- beeld ---------- */
+function pad(a, k) {
+  switch (a.soort) {
+    case "auto": return "beeld/auto/" + k.lak + "-" + k.velgen + "-" + k.spiegels + "-" + a.nr + ".webp";
+    case "velg": return "beeld/velg/" + k.lak + "-" + k.velgen + "-" + k.spiegels + "-" + a.nr + ".webp";
+    case "spiegel": return "beeld/spiegel/" + k.lak + "-" + k.spiegels + "-" + a.nr + ".webp";
+    default: return "beeld/interieur/" + k.leer + "-" + a.nr + ".webp";
+  }
+}
+function beeldTekst(a, k) {
+  const lak = optie("lak", k.lak).naam;
+  switch (a.soort) {
+    case "auto": return "Denza Z9 GT in " + lak + ", " + a.naam.toLowerCase();
+    case "velg": return "Velg " + optie("velgen", k.velgen).naam + " op een Denza Z9 GT in " + lak;
+    case "spiegel": return optie("spiegels", k.spiegels).naam + " op een Denza Z9 GT in " + lak;
+    default: return "Interieur in " + optie("leer", k.leer).naam + ", " + a.naam.toLowerCase();
+  }
+}
+
+const geladen = new Map();
+function laad(src) {
+  if (!geladen.has(src)) {
+    geladen.set(src, new Promise((ok, mis) => {
+      const im = new Image();
+      im.decoding = "async";
+      im.onload = () => ok(im);
+      im.onerror = () => { geladen.delete(src); mis(new Error("Beeld ontbreekt: " + src)); };
+      im.src = src;
+    }));
+  }
+  return geladen.get(src);
+}
+
+const beeldEl = $("beeld");
+let beeldVraag = 0, beeldNu = "";
+/* Laadt eerst het nieuwe beeld, legt het dan bovenop het oude en laat het
+   zacht verschijnen. Het oude beeld blijft eronder staan tot het nieuwe er
+   helemaal is, dus er is nooit een lege of witte tussenstand. Bij snel
+   klikken telt alleen de laatste vraag. */
+function toonBeeld(a, k) {
+  const src = pad(a, k), tekst = beeldTekst(a, k), mijn = ++beeldVraag;
+  if (src === beeldNu) { beeldEl.setAttribute("aria-label", tekst); return Promise.resolve(); }
+  return laad(src).then(() => {
+    if (mijn !== beeldVraag) return;
+    const laag = document.createElement("img");
+    laag.className = "laag"; laag.alt = ""; laag.dataset.soort = a.soort; laag.src = src;
+    const klaar = laag.decode ? laag.decode().catch(() => {}) : Promise.resolve();
+    return klaar.then(() => {
+      if (mijn !== beeldVraag) return;
+      beeldNu = src;
+      beeldEl.appendChild(laag);
+      beeldEl.setAttribute("aria-label", tekst);
+      const opruimen = () => { while (laag.previousElementSibling) laag.previousElementSibling.remove(); };
+      if (rustig()) { laag.classList.add("zicht"); opruimen(); return; }
+      laag.getBoundingClientRect();
+      laag.classList.add("zicht");
+      laag.addEventListener("transitionend", opruimen, { once: true });
+      setTimeout(opruimen, 1200);
+    });
+  }).catch(() => {});
+}
+
+function aanzichtenNu() {
+  const sleutel = staat.scherm === "stappen" ? STAPPEN[staat.stap].id : "overzicht";
+  return { sleutel: sleutel, lijst: AANZICHTEN[sleutel], nr: staat.aanzicht[sleutel] };
+}
+
+let vooruitVraag = 0;
+/* Haalt alvast op wat de bezoeker waarschijnlijk als volgende ziet: de andere
+   aanzichten van deze stap, dezelfde foto met de andere opties van deze stap
+   en de eerste foto van het volgende scherm. De rest blijft liggen. */
+function laadVooruit() {
+  const mijn = ++vooruitVraag, nu = aanzichtenNu(), lijst = [];
+  nu.lijst.forEach((a, i) => { if (i !== nu.nr) lijst.push(pad(a, staat.keuze)); });
+  if (staat.scherm === "stappen") {
+    const s = STAPPEN[staat.stap];
+    s.opties.forEach((o) => {
+      if (o.id === staat.keuze[s.id]) return;
+      const k = Object.assign({}, staat.keuze); k[s.id] = o.id;
+      lijst.push(pad(nu.lijst[nu.nr], k));
+    });
+    const hierna = staat.stap < STAPPEN.length - 1 ? AANZICHTEN[STAPPEN[staat.stap + 1].id][0] : AANZICHTEN.overzicht[0];
+    lijst.push(pad(hierna, staat.keuze));
+  }
+  let i = 0;
+  const volgende = () => {
+    if (mijn !== vooruitVraag || i >= lijst.length) return;
+    laad(lijst[i++]).catch(() => {}).then(volgende);
+  };
+  setTimeout(() => { volgende(); volgende(); }, 250);
+}
+
+function werkBeeldBij() {
+  const nu = aanzichtenNu();
+  toonBeeld(nu.lijst[nu.nr], staat.keuze).then(laadVooruit);
+}
+
+function tekenAanzichten() {
+  const nu = aanzichtenNu();
+  $("aanzichten").innerHTML = nu.lijst.map((a, i) =>
+    '<button type="button" data-nr="' + i + '" aria-pressed="' + (i === nu.nr) + '">' + vast(a.naam) + "</button>").join("");
+}
+$("aanzichten").addEventListener("click", (e) => {
+  const knop = e.target.closest("button");
+  if (!knop) return;
+  const nu = aanzichtenNu();
+  staat.aanzicht[nu.sleutel] = Number(knop.dataset.nr);
+  $("aanzichten").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === knop)));
+  werkBeeldBij();
+});
+
+/* ---------- prijs ---------- */
+let prijsGetoond = null, prijsRaf = 0, liveTimer = 0;
+function zetPrijs(nieuw, melden) {
+  $("prijs-tekst").textContent = euro(nieuw);
+  cancelAnimationFrame(prijsRaf);
+  const el = $("prijs");
+  if (prijsGetoond === null || rustig() || prijsGetoond === nieuw) {
+    prijsGetoond = nieuw; el.textContent = euro(nieuw);
+  } else {
+    const van = prijsGetoond, begin = performance.now(), duur = 700;
+    const tik = (nu) => {
+      const t = Math.min(1, (nu - begin) / duur), zacht = 1 - Math.pow(1 - t, 3);
+      prijsGetoond = t < 1 ? Math.round((van + (nieuw - van) * zacht) / 10) * 10 : nieuw;
+      el.textContent = euro(prijsGetoond);
+      if (t < 1) prijsRaf = requestAnimationFrame(tik);
+    };
+    prijsRaf = requestAnimationFrame(tik);
+  }
+  if (melden) {
+    // Eén melding per wijziging voor schermlezers, niet elk tussengetal.
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => { $("live").textContent = "Totaalprijs " + euro(nieuw); }, 500);
+  }
+}
+
+/* ---------- opbouw die één keer gebeurt ---------- */
+function bouw() {
+  const v = CONFIG.vestiging;
+  $("dealer").textContent = v.naam;
+  document.querySelectorAll("[data-vul=prijsregel]").forEach((el) => { el.textContent = CONFIG.prijsregel; });
+
+  $("stappenlijst").innerHTML = STAPPEN.map((s, i) =>
+    '<li><button type="button" data-stap="' + i + '"><span class="nr" aria-hidden="true">' + (i + 1) + "</span>" + esc(s.kort) + "</button></li>").join("") +
+    '<li><button type="button" data-stap="overzicht">Overzicht</button></li>';
+
+  $("keuzeformulier").innerHTML = STAPPEN.map((s) =>
+    '<fieldset class="keuzes ' + VORM[s.id] + '" data-stap="' + s.id + '" hidden><legend class="vh">' + esc(s.naam) + "</legend>" +
+    s.opties.map((o) =>
+      '<label class="optie"><input type="radio" name="' + s.id + '" value="' + esc(o.id) + '"' + (o.id === staat.keuze[s.id] ? " checked" : "") + ">" +
+      '<span class="pil"><img class="staal" src="beeld/staal/' + STAALMAP[s.id] + "-" + esc(o.id) + '.webp" alt="" width="68" height="68">' +
+      '<span class="tekst"><span class="naam">' + esc(o.naam) + "</span></span>" +
+      '<span class="meer">' + meerprijsTekst(o.meerprijs, true) + "</span></span></label>").join("") +
+    "</fieldset>").join("");
+  // Bij de ruime vormen staat de meerprijs onder de naam.
+  document.querySelectorAll(".keuzes.ruim .pil, .keuzes.groot .pil").forEach((p) => p.querySelector(".tekst").appendChild(p.querySelector(".meer")));
+
+  $("voet-adres").innerHTML = esc(v.naam) + ", " + vast(v.straat) + ", " + vast(v.plaats) + ', <a href="tel:' + esc(v.telefoonLink) + '">' + vast(v.telefoon) + "</a>";
+  $("bedankt-adres").innerHTML = "<b>" + esc(v.naam) + "</b>" + vast(v.straat) + ", " + vast(v.plaats);
+  $("bedankt-bel").href = "tel:" + v.telefoonLink;
+  $("bedankt-bel").innerHTML = "Bel " + vast(v.telefoon);
+
+  $("verstuur").innerHTML = knopHtml();
+  const r = CONFIG.reviews;
+  $("score").hidden = !r;
+  if (r) {
+    $("review-sterren").setAttribute("aria-label", r.score + " van 5 sterren");
+    $("review-sterren").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg>'.repeat(5);
+    $("review-score").textContent = r.score;
+    $("review-aantal").innerHTML = r.aantal + " Google-reviews van " + vast(r.van);
+    $("review-lijst").innerHTML = r.citaten.map((c) => "<li><blockquote>" + esc(c.tekst) + "</blockquote><p><b>" + vast(c.naam) + "</b> " + esc(c.bij) + "</p></li>").join("");
+  }
+
+  const privacy = String(CONFIG.privacyAdres || "").trim();
+  if (/^(https?:\/\/|\/)/.test(privacy)) { $("privacy-link").href = privacy; $("privacy").hidden = false; }
+}
+
+/* ---------- tekenen ---------- */
+function tekenStap() {
+  const s = STAPPEN[staat.stap], laatste = staat.stap === STAPPEN.length - 1;
+  $("teller").textContent = "Stap " + (staat.stap + 1) + " van " + STAPPEN.length;
+  $("stap-kop").textContent = s.kop;
+  $("toelichting").textContent = s.toelichting || "";
+  $("toelichting").hidden = !s.toelichting;
+  document.querySelectorAll("#keuzeformulier fieldset").forEach((f) => { f.hidden = f.dataset.stap !== s.id; });
+  $("vorige").hidden = staat.stap === 0;
+  const lang = staat.vanOverzicht ? "Terug naar overzicht" : laatste ? "Bekijk uw Z9" + NB + "GT" : "Volgende";
+  const kort = staat.vanOverzicht || laatste ? "Overzicht" : "Volgende";
+  $("volgende").querySelector(".lang").textContent = lang;
+  $("volgende").querySelector(".kort").textContent = kort;
+}
+
+function tekenOverzicht() {
+  const som = totaal(), lease = leasePerMaand(som), l = CONFIG.lease;
+  $("rijen").innerHTML =
+    '<li class="rij basis"><span class="naam">' + esc(CONFIG.model) + '</span><span class="bedrag">' + euro(CONFIG.basisprijs) + "</span></li>" +
+    STAPPEN.map((s, i) => {
+      const o = gekozen(s.id);
+      return '<li class="rij"><span class="wat">' + esc(s.naam) + "</span>" +
+        '<button type="button" class="tekstknop" data-wijzig="' + i + '" aria-label="Wijzig ' + esc(s.naam.toLowerCase()) + '">Wijzig</button>' +
+        '<span class="naam">' + esc(o.naam) + '</span><span class="bedrag">' + meerprijsTekst(o.meerprijs, true) + "</span></li>";
+    }).join("");
+  $("totaal").textContent = euro(som);
+  $("lease").textContent = (lease === null ? "\u20ac" + NB + "[X]" : euro(lease)) + " per maand";
+  const nl = (n) => String(n).replace(".", ",");
+  $("lease-uitleg").textContent = (lease === null ? "" :
+    "Indicatie bij " + l.looptijdMaanden + " maanden, " + nl(l.rentePerJaar) + "% rente en " + nl(l.restwaardeProcent) + "% restwaarde. ") +
+    "Uw maandbedrag rekenen we bij ADG Groningen voor u uit.";
+  $("mijn-auto").innerHTML = "Uw Z9&nbsp;GT in " + vast(gekozen("lak").naam);
+  $("mijn-prijs").textContent = euro(som);
+  $("vorige").hidden = true;
+  $("volgende").querySelector(".lang").textContent = "Ontvang uw 3D-ontwerp en prijsindicatie";
+  $("volgende").querySelector(".kort").textContent = "Ontvang prijsindicatie";
+  $("formulier").hidden = staat.verstuurd;
+  $("al-verstuurd").hidden = !staat.verstuurd;
+}
+
+function teken(focus) {
+  document.body.dataset.scherm = staat.scherm;
+  $("paneel-stappen").hidden = staat.scherm !== "stappen";
+  $("paneel-overzicht").hidden = staat.scherm !== "overzicht";
+  $("paneel-bedankt").hidden = staat.scherm !== "bedankt";
+  $("waarom").hidden = staat.scherm !== "overzicht";
+  $("reviews").hidden = staat.scherm !== "overzicht" || !CONFIG.reviews;
+  document.querySelectorAll("#stappenlijst button").forEach((b) => {
+    const actief = staat.scherm === "stappen" ? b.dataset.stap === String(staat.stap) : staat.scherm === "overzicht" && b.dataset.stap === "overzicht";
+    if (actief) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+  if (staat.scherm === "stappen") tekenStap();
+  if (staat.scherm === "overzicht") tekenOverzicht();
+  tekenAanzichten();
+  werkBeeldBij();
+  zetPrijs(totaal(), false);
+  werkBalkBij();
+  meetBalk();
+  if (focus) {
+    meetScherm();
+    window.scrollTo(0, 0);
+    const doel = $(staat.scherm === "stappen" ? "stap-kop" : staat.scherm === "overzicht" ? "overzicht-kop" : "bedankt-kop");
+    doel.focus({ preventScroll: true });
+  }
+}
+
+function naarStap(i, vanOverzicht) {
+  staat.scherm = "stappen";
+  staat.stap = Math.max(0, Math.min(STAPPEN.length - 1, i));
+  staat.vanOverzicht = Boolean(vanOverzicht);
+  teken(true);
+}
+function naarOverzicht() {
+  staat.scherm = "overzicht";
+  staat.vanOverzicht = false;
+  teken(true);
+}
+
+/* ---------- bediening ---------- */
+$("keuzeformulier").addEventListener("change", (e) => {
+  if (e.target.type !== "radio") return;
+  staat.keuze[e.target.name] = e.target.value;
+  werkBeeldBij();
+  zetPrijs(totaal(), true);
+  const o = gekozen(e.target.name);
+  meet("configurator_option", Object.assign({ configurator_part: e.target.name, configurator_option: o.id, configurator_option_price: o.meerprijs }, configuratieNu()));
+});
+$("keuzeformulier").addEventListener("submit", (e) => e.preventDefault());
+// Wijst de bezoeker een optie aan, dan ligt de foto al klaar als hij klikt.
+$("keuzeformulier").addEventListener("pointerenter", (e) => {
+  const lab = e.target.closest && e.target.closest(".optie");
+  if (!lab || e.target !== lab) return;
+  const inp = lab.querySelector("input"), nu = aanzichtenNu(), k = Object.assign({}, staat.keuze);
+  k[inp.name] = inp.value;
+  laad(pad(nu.lijst[nu.nr], k)).catch(() => {});
+}, true);
+
+$("stappenlijst").addEventListener("click", (e) => {
+  const knop = e.target.closest("button");
+  if (!knop) return;
+  if (knop.dataset.stap === "overzicht") naarOverzicht(); else naarStap(Number(knop.dataset.stap), false);
+});
+$("vorige").addEventListener("click", () => naarStap(staat.stap - 1, staat.vanOverzicht));
+$("volgende").addEventListener("click", () => {
+  // In het overzicht brengt de balk de bezoeker naar het formulier. Geen veld aanklikken: de site kan dat als start van het formulier tellen.
+  if (staat.scherm === "overzicht") { $("mijn-auto").parentNode.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
+  if (staat.vanOverzicht || staat.stap === STAPPEN.length - 1) naarOverzicht(); else naarStap(staat.stap + 1, false);
+});
+$("rijen").addEventListener("click", (e) => {
+  const knop = e.target.closest("[data-wijzig]");
+  if (knop) naarStap(Number(knop.dataset.wijzig), true);
+});
+$("bedankt-terug").addEventListener("click", naarOverzicht);
+
+/* ---------- formulier ---------- */
+function telefoonNormaal(invoer) {
+  let t = String(invoer).trim().replace(/\(0\)/g, "").replace(/[\s\-.()\/]/g, "");
+  if (t.charAt(0) === "+") t = "00" + t.slice(1);
+  if (!/^\d+$/.test(t)) return null;
+  if (t.indexOf("0031") === 0) t = "0" + t.slice(4).replace(/^0/, "");
+  if (t.indexOf("00") === 0) return t.length >= 10 && t.length <= 17 ? "+" + t.slice(2) : null; // buitenlands nummer
+  return /^0[1-9]\d{8}$/.test(t) ? "+31" + t.slice(1) : null;
+}
+const VELDEN = {
+  naam: (w) => (w.length < 2 ? "Vul uw naam in." : ""),
+  email: (w) => (!w ? "Vul uw e-mailadres in." :
+    /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(w) ? "" : "Dit e-mailadres klopt niet. Schrijf het zoals naam@voorbeeld.nl."),
+  telefoon: (w) => (!w ? "Vul uw telefoonnummer in." :
+    telefoonNormaal(w) ? "" : "Dit telefoonnummer klopt niet. Een Nederlands nummer heeft 10 cijfers, zoals 06 12345678.")
+};
+/* Kenteken en kilometerstand tellen alleen mee als het vinkje voor inruil aan staat. */
+const metInruil = () => $("inruil").checked;
+const kentekenKaal = (w) => String(w).toUpperCase().replace(/[^A-Z0-9]/g, "");
+const kmKaal = (w) => String(w).replace(/\s*km\s*$/i, "").replace(/[.\s]/g, "");
+VELDEN.kenteken = (w) => {
+  const k = kentekenKaal(w);
+  return !metInruil() ? "" : !k ? "Vul het kenteken van uw huidige auto in." :
+    k.length === 6 && /[A-Z]/.test(k) && /\d/.test(k) ? "" : "Dit kenteken klopt niet. Een kenteken heeft 6 letters en cijfers.";
+};
+VELDEN.kmstand = (w) => (!metInruil() ? "" : !w ? "Vul de kilometerstand in." :
+  /^\d{1,6}$/.test(kmKaal(w)) ? "" : "Vul de kilometerstand in cijfers in, zoals 85.000.");
+$("inruil").addEventListener("change", () => {
+  $("inruil-velden").hidden = !metInruil();
+  if (staat.geprobeerd) { controleerVeld("kenteken"); controleerVeld("kmstand"); }
+});
+// Eerste aanraking van het formulier telt als start, net als op adggroep.nl.
+$("formulier").addEventListener("input", () => {
+  if (!METEN || gemeten.form) return;
+  eenmaal("form", formulierNu("step-1", "gegevens"));
+  eenmaal("form_start", {});
+});
+function controleerVeld(naam) {
+  const veld = $(naam), fout = VELDEN[naam](veld.value.trim()), el = $(naam + "-fout");
+  el.textContent = fout; el.hidden = !fout;
+  if (fout) { veld.setAttribute("aria-invalid", "true"); veld.setAttribute("aria-describedby", naam + "-fout"); }
+  else { veld.removeAttribute("aria-invalid"); veld.removeAttribute("aria-describedby"); }
+  return !fout;
+}
+Object.keys(VELDEN).forEach((naam) => {
+  $(naam).addEventListener("input", () => { if (staat.geprobeerd) controleerVeld(naam); });
+  $(naam).addEventListener("blur", () => { if (staat.geprobeerd || $(naam).value.trim()) controleerVeld(naam); });
+});
+
+function aanvraag() {
+  const som = totaal();
+  return {
+    bron: "configurator-denza-z9-gt",
+    verstuurdOp: new Date().toISOString(),
+    vestiging: CONFIG.vestiging.naam,
+    klant: {
+      naam: $("naam").value.trim(),
+      email: $("email").value.trim(),
+      telefoon: $("telefoon").value.trim(),
+      telefoonInternationaal: telefoonNormaal($("telefoon").value)
+    },
+    inruil: metInruil() ? { kenteken: kentekenKaal($("kenteken").value), kilometerstand: Number(kmKaal($("kmstand").value)) } : null,
+    model: CONFIG.model,
+    basisprijs: CONFIG.basisprijs,
+    keuzes: STAPPEN.map((s) => { const o = gekozen(s.id); return { onderdeel: s.naam, keuze: o.naam, id: o.id, meerprijs: o.meerprijs }; }),
+    meerprijsTotaal: som - CONFIG.basisprijs,
+    totaalprijs: som,
+    leaseIndicatiePerMaand: leasePerMaand(som),
+    prijsregel: CONFIG.prijsregel
+  };
+}
+
+function toonBedankt(test) {
+  const k = aanvraag().klant, voornaam = k.naam.split(/\s+/)[0];
+  $("bedankt-kop").textContent = "Bedankt, " + voornaam;
+  $("bedankt-tekst").innerHTML = "Uw 3D-ontwerp en prijsindicatie staan binnen 3 minuten in uw mail (" + esc(k.email) + "). Daarna bellen we u op " + vast(k.telefoon) +
+    " om uw kennismaking in Groningen in te plannen." + (aanvraag().inruil ? " Dan bespreken we ook uw inruilvoorstel." : "");
+  $("bedankt-test").hidden = !test;
+  $("bedankt-auto").innerHTML = "Z9&nbsp;GT in " + vast(gekozen("lak").naam);
+  $("bedankt-totaal").textContent = euro(totaal());
+  staat.scherm = "bedankt";
+  teken(true);
+}
+
+/* De conversie. Alleen aangeroepen als de aanvraag echt is aangekomen. */
+function meetAanvraag() {
+  if (!METEN) return;
+  eenmaal("purchase", Object.assign(formulierNu("completed", "bedankt"), configuratieNu(), {
+    submission_id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
+    configurator_trade_in: metInruil() ? "yes" : "no"
+  }));
+}
+
+function zetBezig(aan) {
+  staat.bezig = aan;
+  const knop = $("verstuur");
+  knop.innerHTML = aan ? "Bezig met versturen" : knopHtml();
+  if (aan) knop.setAttribute("aria-disabled", "true"); else knop.removeAttribute("aria-disabled");
+}
+
+$("formulier").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (staat.bezig || staat.verstuurd) return; // geen dubbele verzending
+  staat.geprobeerd = true;
+  $("verstuur-fout").hidden = true;
+  const fout = Object.keys(VELDEN).filter((naam) => !controleerVeld(naam));
+  if (fout.length) { $(fout[0]).focus(); return; }
+
+  const adres = String(CONFIG.formulierAdres || "").trim();
+  if (!adres) { toonBedankt(true); return; } // testversie: er gaat niets de deur uit
+
+  zetBezig(true);
+  const stop = new AbortController(), klok = setTimeout(() => stop.abort(), 20000);
+  fetch(adres, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(aanvraag()), signal: stop.signal })
+    .then((antwoord) => { if (!antwoord.ok) throw new Error("Antwoord " + antwoord.status); })
+    .then(() => { clearTimeout(klok); zetBezig(false); staat.verstuurd = true; meetAanvraag(); toonBedankt(false); })
+    .catch(() => {
+      clearTimeout(klok); zetBezig(false);
+      const v = CONFIG.vestiging;
+      $("verstuur-fout").innerHTML = "Versturen is niet gelukt. Uw gegevens staan er nog. Probeer het opnieuw of bel ons op " +
+        '<a href="tel:' + esc(v.telefoonLink) + '">' + vast(v.telefoon) + "</a>.";
+      $("verstuur-fout").hidden = false;
+    });
+});
+
+/* ---------- ruimte voor de prijsbalk en het vaste beeld op mobiel ---------- */
+function meetBalk() {
+  const wortel = document.documentElement, balk = $("balk");
+  if (balk.offsetHeight) wortel.style.setProperty("--balk", balk.offsetHeight + "px");
+  const vastBeeld = getComputedStyle(beeldEl).position === "sticky";
+  wortel.style.scrollPaddingTop = vastBeeld ? beeldEl.offsetHeight + 12 + "px" : "";
+  wortel.style.scrollPaddingBottom = staat.scherm === "stappen" ? balk.offsetHeight + 12 + "px" : "";
+}
+window.addEventListener("resize", meetBalk);
+if (window.ResizeObserver) new ResizeObserver(meetBalk).observe($("balk"));
+
+/* ---------- knop altijd in beeld ----------
+   In de stappen staat de balk er altijd. In het overzicht alleen zolang de verzendknop
+   van het formulier nog onder de rand van het scherm valt. */
+function werkBalkBij() {
+  let aan = staat.scherm === "stappen";
+  if (staat.scherm === "overzicht" && !staat.verstuurd) {
+    const knop = document.querySelector("#aanvraag form button[class*=button--primary]") || $("verstuur");
+    aan = Boolean(knop && knop.offsetHeight) && knop.getBoundingClientRect().bottom > window.innerHeight;
+  }
+  $("balk").classList.toggle("uit", !aan);
+}
+window.addEventListener("scroll", werkBalkBij, { passive: true });
+window.addEventListener("resize", werkBalkBij);
+if (window.ResizeObserver) new ResizeObserver(werkBalkBij).observe(document.querySelector("main"));
+
+bouw();
+teken(false);
+startMeten();
+})();
+</script>
+</body>
+</html>

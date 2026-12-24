@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>BYD SEAL U DM-i samenstellen | testversie</title>
+<style>
+@font-face{font-family:"Montserrat";font-weight:400;font-display:swap;size-adjust:93%;src:url(fonts/montserrat-400.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;size-adjust:93%;src:url(fonts/montserrat-500.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-display:swap;size-adjust:93%;src:url(fonts/montserrat-600.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;size-adjust:93%;src:url(fonts/montserrat-700.woff2) format("woff2")}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+/* BYD AUTO Brand Visual Identity Guidelines V1.3: rood en grijzen, Montserrat voor web, rood hooguit een achtste van het beeld */
+:root{--ink:#33373a;--staal:#686d71;--grijs:#686d71;--vlak:#f5f4f4;--grijs2:#efefef;--lijn:#d4d8db;--rood:#d70c19;--groen:#1a7f45;--rand:clamp(20px,3.2vw,56px);--a:clamp(19px,1.35vw,26px);--kop:76px;--balk:86px;--h:2px}
+html{scroll-padding:90px 0 110px;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Montserrat",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+h1:focus{outline:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+::selection{background:var(--ink);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* knoppen: rechte hoeken, rood alleen op de hoofdknop */
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 30px;border:1px solid var(--ink);border-radius:var(--h);background:#fff;font-weight:500;font-size:16px;line-height:1.25;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.b:hover{background:var(--ink);color:#fff}
+.b-r{min-width:168px;border-color:var(--rood);background:var(--rood);color:#fff}
+.b-r:hover{border-color:#b00a15;background:#b00a15}
+.tk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.tk:hover{text-decoration-thickness:2px}
+
+/* kop met stappen */
+.kop{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:20px;height:var(--kop);padding:0 var(--rand);background:#fff;border-bottom:1px solid var(--lijn);color:var(--ink)}
+.kop .logo{height:clamp(25px,1.9vw,32px);width:auto;flex:none}
+.stappen{margin:0 auto;height:100%}
+.stappen ol{display:flex;gap:clamp(8px,1.5vw,32px);height:100%}
+.stappen li{display:flex}
+.stappen button{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:3px 2px 0;border:0;background:none;font-size:15px;color:#4d5357;white-space:nowrap;cursor:pointer;transition:color .2s}
+.stappen .nr{margin-right:7px;font-weight:600;color:var(--ink)}
+.stappen li:last-child .nr{display:none}
+.stappen button:hover,.stappen button[aria-current],.stappen button[data-klaar]{color:var(--ink)}
+.stappen button[aria-current]{font-weight:600}
+/* de vette naam houdt altijd zijn plek, dan verschuift er niets bij een volgende stap */
+.stappen .nm::after,.aanzichten button::before{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}
+.kop :focus-visible{outline-color:var(--ink)}
+.stappen button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rood);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.stappen button[aria-current]::after{transform:none}
+.kop a.test{color:inherit;text-underline-offset:4px}
+.kop .test{flex:none;font-size:14px;color:var(--grijs);white-space:nowrap}
+
+/* werkvlak: de foto loopt tot aan de rand, rechts de keuzes */
+#inhoud{padding-bottom:calc(var(--balk) + env(safe-area-inset-bottom))}
+.werk{display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,31vw,660px);align-items:start}
+.podium{position:sticky;top:var(--kop)}
+.beeld{position:relative;aspect-ratio:3/2;max-height:calc(100vh - var(--kop) - var(--balk) - 57px);min-height:300px;width:100%;overflow:hidden;background:#d3d3d3}
+.laag{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 70%;opacity:0;transition:opacity .6s ease}
+.laag.zicht{opacity:1}
+.laag[data-soort=vol]{object-position:50% 50%}
+.onderfoto{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;padding:0 var(--rand)}
+.aanzichten{scrollbar-width:none;display:flex;gap:clamp(16px,2vw,34px)}
+.aanzichten button{position:relative;min-height:56px;padding:0;border:0;background:none;font-size:15px;color:var(--grijs);white-space:nowrap;cursor:pointer}
+.aanzichten button:hover,.aanzichten button[aria-pressed=true]{color:var(--ink)}
+.aanzichten button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink)}
+.fotonoot{font-size:14px;color:var(--grijs)}
+.paneel{min-width:0;padding:clamp(28px,5vh,56px) var(--rand) 40px clamp(28px,2.8vw,60px)}
+.paneel h1{font-size:clamp(28px,2.1vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+
+/* keuzes: regels met een dunne lijn ertussen */
+.keuzes{margin-top:clamp(20px,3vh,32px);border-top:1px solid var(--lijn)}
+.optie{position:relative;display:block;border-bottom:1px solid var(--lijn)}
+.optie input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0}
+.vak{display:flex;align-items:center;gap:18px;min-height:72px;padding:12px 0}
+.optie input:focus-visible+.vak{outline:2px solid var(--ink);outline-offset:4px}
+/* het keuzerondje en het aanvinkvakje */
+.rad,.rond{flex:none;position:relative;width:20px;height:20px;border:1px solid #7a8080;background:#fff;transition:border-color .2s,background-color .2s}
+.rad{border-radius:50%}
+.rond{width:22px;height:22px;border-radius:var(--h)}
+.optie:hover .rad,.optie:hover .rond,.acc:hover .rond{border-color:var(--ink)}
+.rad::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--rood);transform:scale(0);transition:transform .2s}
+input:checked+.vak .rad{border-color:var(--rood)}
+input:checked+.vak .rad::after{transform:none}
+input:checked+.vak .rond,[aria-pressed=true] .rond{border-color:var(--rood);background:var(--rood)}
+input:checked+.vak .rond::before,[aria-pressed=true] .rond::before{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
+.staal{flex:none;width:76px;height:46px;object-fit:cover;border-radius:var(--h)}
+.naam{font-size:17px;line-height:1.3}
+input:checked+.vak .naam{font-weight:600}
+.vak .naam{flex:1;min-width:0}
+.vak .naam small{display:block;margin-top:4px;font-size:15px;line-height:1.45;font-weight:400;color:var(--grijs)}
+.pak .vak{align-items:flex-start;padding:18px 0}
+.vak .pr{flex:none;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vak.kaartje{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 18px;align-items:start;padding:22px 0 20px}
+.vak.kaartje>.rad{margin-top:4px}
+.kr{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.kaartje .kr .naam{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.kaartje .kr .pr{font-size:18px}
+.cijfers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:16px}
+.cijfers b{display:block;font-size:18px;line-height:1.25;font-weight:600;white-space:nowrap}
+.cijfers i{display:block;font-style:normal;font-size:14px;line-height:1.35;color:var(--grijs)}
+.cijfers+.vink{margin-top:18px}
+.vak .tk{position:relative;z-index:1;margin-top:6px;margin-bottom:-8px}
+.vink{display:grid;gap:4px;margin-top:10px}
+.vink li{position:relative;padding-left:22px;font-size:15px;line-height:1.45}
+.vink li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;border:solid var(--groen);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.winst{display:block;margin-top:10px;color:#d70c19;font-size:15px;font-weight:500}
+/* accessoires: breed rooster */
+body[data-stap=accessoires] .werk{display:block}
+body[data-stap=accessoires] .podium{display:none}
+body[data-stap=accessoires] .paneel{max-width:2560px;margin:0 auto;padding:clamp(28px,4.4vh,52px) var(--rand) 48px}
+.voorstel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:24px;padding:18px 0;border:solid var(--ink);border-width:1px 0}
+.voorstel p{font-weight:500;font-size:18px}
+.rooster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(12px,1.2vw,24px);margin-top:28px}
+.acc{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.acc .f{display:block;overflow:hidden;background:var(--vlak);position:relative}
+.acc img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.acc:hover img{transform:scale(1.03)}
+.acc .f::after{content:"";position:absolute;inset:0;transition:box-shadow .2s}
+.acc[aria-pressed=true] .f::after{box-shadow:inset 0 0 0 2px var(--ink)}
+.acc .o{display:flex;align-items:flex-start;gap:12px;margin-top:14px}
+.acc .t{flex:1;min-width:0}
+.acc .naam,.acc .pr{display:block}
+.acc[aria-pressed=true] .naam{font-weight:600}
+.acc .pr{margin-top:2px;font-size:16px;color:var(--grijs)}
+.acc:disabled{cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:44px;padding:6px 16px;border:1px solid #a9adb0;border-radius:var(--h);background:#fff;font-size:15px;line-height:1.2;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip b{margin-left:8px;font-weight:400;white-space:nowrap}
+.rooster .chip{padding:6px 12px;font-size:14px}
+.blok{margin-top:60px}
+.blok h2{font-size:24px;font-weight:600;letter-spacing:-.015em}
+.wiel{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(24px,3vw,64px);margin-top:18px}
+.wiel>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,1.6vw,28px);align-items:start}
+.wiel img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.wiel .naam,.wiel .pr{display:block}
+.wiel .pr{margin-top:2px;font-size:16px;color:var(--grijs)}
+.rooster.drie{margin-top:18px}
+.los{position:relative}
+.los input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1;-webkit-appearance:none;appearance:none;border-radius:0}
+.los:has(input:checked) .f::after{box-shadow:inset 0 0 0 2px var(--ink)}
+.los:has(input:checked) .naam{font-weight:600}
+.los:has(input:checked) .rond{border-color:var(--rood);background:var(--rood)}
+.los:has(input:checked) .rond::before{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
+.los:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:4px}
+.impressie{margin-top:36px;font-size:14px;color:var(--grijs)}
+
+/* velden */
+.veld label,.veld legend{display:block;margin-bottom:6px;font-size:15px}
+.veld input,.veld select{display:block;width:100%;min-height:52px;padding:10px 16px;border:1px solid #7a8080;border-radius:var(--h);background:#fff;font-size:17px}
+.veld input:focus,.veld select:focus{outline:1px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.metkm{position:relative}
+.metkm input{padding-right:56px;font-variant-numeric:tabular-nums}
+.metkm span{position:absolute;right:16px;top:0;height:100%;display:flex;align-items:center;font-size:17px;color:var(--grijs);pointer-events:none}
+.veldnoot{min-height:20px;margin-top:6px;font-size:14px}
+.plaat{display:flex;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px #7a8080;max-width:270px}
+.plaat::before{content:"NL";display:flex;align-items:flex-end;justify-content:center;width:32px;padding-bottom:8px;background:#0b3fa8;color:#fff;font-size:12px;font-weight:600}
+.veld .plaat input{flex:1;min-width:0;min-height:58px;border:0;border-radius:0;background:#f7c600;font-size:25px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-align:center}
+#inruilvelden{display:grid;gap:16px;margin-top:28px}
+
+/* overzicht */
+.lijst{margin-top:22px}
+.lijst button{display:grid;grid-template-columns:112px minmax(0,1fr) auto 12px;gap:0 12px;align-items:start;width:100%;padding:9px 0;border:0;background:none;text-align:left;cursor:pointer;font-size:16px;line-height:1.4}
+.lijst button:hover .keus{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lijst .wat{color:var(--grijs)}
+.lijst .pr{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lijst .staal{display:inline-block;width:28px;height:17px;margin-right:9px;vertical-align:-2px}
+.lijst .pijl{width:7px;height:7px;margin:8px 0 0 2px;border:solid var(--grijs);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.lijst hr{height:1px;margin:10px 0;border:0;background:var(--lijn)}
+.totaal{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;padding-top:18px;border-top:1px solid var(--ink);font-size:17px}
+.totaal b{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.gegevens{background:var(--vlak);padding:clamp(40px,5vw,84px) var(--rand)}
+.gegevens .binnen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,760px);gap:32px clamp(28px,5vw,90px);max-width:1648px;margin:0 auto}
+.gegevens h2{font-size:clamp(28px,2.1vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.mini{margin-top:26px;max-width:460px}
+.mini img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.mini .kr{margin-top:16px}
+.paren{margin-top:12px;font-size:16px}
+.paren div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:3px 0}
+.paren dt{color:var(--grijs)}
+.paren dd{margin:0;font-weight:500}
+.velden{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}
+.v2{grid-column:span 2}.v3{grid-column:span 3}.v4{grid-column:span 4}.v6{grid-column:1/-1}
+.radio{display:flex;gap:0 36px;flex-wrap:wrap}
+.radio .optie{border:0}
+.radio .vak{gap:12px;min-height:48px;padding:4px 0}
+.radio .rad{background:#fff}
+.slot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
+
+/* prijsbalk */
+.balk{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:clamp(12px,2vw,28px);min-height:var(--balk);padding:10px var(--rand) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lijn)}
+.balk .lab{font-size:14px;line-height:1.3;color:var(--grijs)}
+.balk .num{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.balk .knoppen{display:flex;gap:10px;margin-left:auto}
+.toast{position:fixed;left:50%;bottom:calc(var(--balk) + 16px);z-index:30;width:max-content;max-width:min(560px,calc(100vw - 32px));transform:translateX(-50%);padding:16px 24px;border-radius:var(--h);background:var(--ink);color:#fff;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.zicht{opacity:1}
+
+/* vensters */
+dialog{border:0;border-radius:var(--h);padding:0;color:var(--ink);max-width:calc(100vw - 32px)}
+dialog::backdrop{background:#33373acc}
+.venster{width:480px;padding:32px}
+.venster h2{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.015em}
+.venster .veld{margin-top:18px}
+.venster .knop{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.venster .betalen{display:flex;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--lijn);font-weight:500;font-size:18px}
+#uitrusting{width:1040px;max-height:calc(100vh - 48px);overflow:auto}
+#uitrusting header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 36px;background:var(--staal);color:#fff}
+#uitrusting header .b{color:var(--ink);border-color:#fff}
+#uitrusting h2{font-size:28px;font-weight:700;letter-spacing:-.015em}
+#uitrusting .inh{padding:0 36px 40px}
+#uitrusting table{width:100%;border-collapse:collapse}
+#uitrusting th,#uitrusting td{padding:11px 12px 11px 0;border-bottom:1px solid var(--lijn);text-align:left;font-weight:400;vertical-align:middle}
+#uitrusting tbody th{color:var(--grijs)}
+#uitrusting thead th{padding-top:20px;font-size:19px;font-weight:600}
+#uitrusting td{width:33%}
+#uitrusting h3{font-size:18px;font-weight:600}
+.groepen{columns:2;column-gap:44px;margin-top:36px}
+.groepen section{break-inside:avoid;margin-bottom:30px}
+/* kaarten: wit, rechte hoeken, op het lichtgrijs van de merkgids */
+body:not([data-stap=accessoires]) .werk{background:var(--vlak)}
+.vak.kaartje,.keuzes:not(:has(.kaartje)),.lijstkaart,#inruilvelden{border:1px solid var(--lijn);border-radius:var(--h);background:#fff}
+.keuzes:has(.kaartje){display:grid;gap:14px;border-top:0}
+.optie:has(.kaartje){border-bottom:0}
+/* de kaart laat de klik door naar het keuzevakje, behalve op knoppen */
+.vak.kaartje{pointer-events:none}
+.vak.kaartje button{pointer-events:auto}
+.vak.kaartje{padding:22px 24px 20px;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.optie:hover .vak.kaartje{border-color:#7a8080}
+.optie input:checked+.vak.kaartje{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.keuzes:not(:has(.kaartje)){padding:4px 24px}
+.keuzes:not(:has(.kaartje)) .optie{border-color:var(--lijn)}
+.keuzes:not(:has(.kaartje)) .optie:last-child{border-bottom:0}
+.lijstkaart{margin-top:22px;padding:14px 24px 22px}
+.lijstkaart .lijst{margin-top:0}
+.lijst .keus{min-width:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.lijstkaart .lijst hr{background:var(--lijn)}
+#inruilvelden{margin-top:14px;padding:22px 24px 24px}
+.paneel .voorstel{border-color:var(--ink)}
+@media(min-width:1024px){
+body:not([data-stap=accessoires]) .podium{position:sticky}
+body:not([data-stap=accessoires]) .podium,body:not([data-stap=accessoires]) .paneel{grid-row:1}
+body:not([data-stap=accessoires]) .podium{grid-column:1}
+body:not([data-stap=accessoires]) .paneel{grid-column:2}
+.podium .beeld{container-type:size;aspect-ratio:auto;height:calc(100vh - var(--kop) - var(--balk));max-height:none;min-height:420px;background:#cbcbca}
+/* smal scherm: de auto blijft heel in beeld, de vloer loopt eronder door */
+.laag[data-soort=auto]{height:min(100%,calc(100cqw/1.42))}
+@container (max-aspect-ratio:142/100){.laag[data-soort=auto]{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}
+.onderfoto{position:absolute;left:var(--rand);bottom:24px;min-height:0;padding:0;gap:12px}
+.aanzichten:not(:empty){gap:0;padding:0 8px;border-radius:var(--h);background:#fff}
+.aanzichten button{min-height:48px;padding:2px 14px 0;color:var(--ink)}
+.aanzichten button[aria-pressed=true]{font-weight:600}
+.aanzichten button[aria-pressed=true]::after{left:14px;right:14px;top:auto;bottom:0;height:3px;background:var(--rood)}
+.onderfoto .fotonoot{padding:4px 12px;border-radius:var(--h);background:#fff;color:var(--ink)}
+}
+
+/* energielabel: de pijl uit het officiele energie-etiket voor personenauto's (Staatsblad 2026, 165) */
+.elabel{display:inline-block;height:1.5em;width:auto;vertical-align:middle}
+
+/* ===================== offerteblad ===================== */
+#offerte{background:#c9cdd3;min-height:100vh;padding:0 0 40px}
+.obalk{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px var(--rand);background:#fff}
+.obalk .b:first-child{margin-right:auto}
+.vellen{display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:24px}
+.blad{--s:1;position:relative;flex:none;width:210mm;height:297mm;overflow:hidden;background:#fff;color:#33373a;font:400 calc(10.5pt*var(--s))/1.4 "Montserrat",Arial,sans-serif;box-shadow:0 10px 40px #33373a33;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.blad .in{display:flex;flex-direction:column;height:100%;padding:10mm 14mm 8mm;overflow:hidden}
+.blad h3{font-size:1.3em;font-weight:700;line-height:1.25;margin:0 0 .5em;padding-bottom:.4em;border-bottom:.9pt solid #33373a}
+.blad .merk{flex:none;display:flex;align-items:center;justify-content:space-between;gap:2em;height:19.5mm;margin:-10mm -14mm 0;padding:0 14mm;background:#fff;border-bottom:.6pt solid #d4d8db;color:#33373a;font-size:9.5pt}
+.blad .merk img{height:8.67mm;width:auto}
+.blad .merk div{display:flex;gap:2.2em;text-align:left;line-height:1.35}
+.blad .merk b{display:block;font-weight:600}
+.blad .foto{position:relative;flex:none;height:var(--fh,84mm);margin:0 -14mm;overflow:hidden;background:#e5e7eb}
+.blad .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.blad .foto small{position:absolute;right:14mm;bottom:.7em;font-size:.86em}
+.blad .titel{display:flex;align-items:flex-end;justify-content:space-between;gap:2em;margin-top:1.5em}
+.blad .titel h2{margin:0;font-size:2.4em;line-height:1.08;font-weight:700;letter-spacing:-.025em}
+.blad .titel dl{display:flex;flex-wrap:wrap;gap:.3em 2.4em;margin:.8em 0 0}
+.blad .titel dt{font-size:.92em;color:#5b6064}
+.blad .titel dd{margin:.1em 0 0;font-size:1.12em;font-weight:600}
+.blad .titel .voor{flex:none;text-align:right}
+.blad .titel .voor b{display:block;font-weight:600}
+.blad .tegels{display:grid;grid-template-columns:repeat(var(--kol,4),1fr);gap:1em 1em}
+.blad .tegels img{width:100%;aspect-ratio:var(--ar,3/2);object-fit:cover}
+.blad .tegels span{display:block;margin-top:.4em;line-height:1.25}
+.blad .ook{display:flex;flex-wrap:wrap;gap:.3em 1.8em;margin-top:.9em}
+.blad .ook span{position:relative;padding-left:1.3em}
+.blad .ook span::before{content:"";position:absolute;left:.2em;top:.22em;width:.36em;height:.68em;border:solid #1a7f45;border-width:0 1.3pt 1.3pt 0;transform:rotate(42deg)}
+.blad .twee2{display:grid;grid-template-columns:1fr 1fr;gap:2.6em}
+.blad strong{font-weight:600}
+.blad table{width:100%;border-collapse:collapse;line-height:1.28}
+.blad td{padding:.28em 0;border-bottom:.5pt solid #d4d8db;vertical-align:top}
+.blad td:last-child{text-align:right;padding-left:1em}
+.blad .prijs td{border:0;padding:.3em 0}
+.blad .prijs td:last-child{white-space:nowrap}
+/* zelfde opbouw als de offerte uit de module: vette groep, regels springen in, totaal op de kantlijn */
+.blad .prijs td:first-child{padding-left:1.1em;color:#5b6064}
+.blad .prijs .kopr td{padding:.1em 0 .45em;border-bottom:.5pt solid #a9adb0;color:#5b6064}
+.blad .prijs .kopr td:first-child{color:#33373a;font-weight:700}
+.blad .prijs .gk td:first-child{padding:1.3em 0 .35em;color:#33373a;font-weight:700;text-align:left}
+.blad .prijs .kopr+.gk td:first-child{padding-top:.8em}
+.blad .prijs .gt td{color:#33373a;font-weight:500}
+.blad .prijs .gt td:first-child,.blad .prijs .som td:first-child{padding-left:0;color:#33373a}
+.blad .prijs .som~tr td:first-child{padding-left:0;color:#33373a}
+.blad.dicht .prijs .gk td:first-child{padding-top:.85em}
+.blad .eind{margin-top:12mm}
+.blad .ruim{margin-top:9mm}
+.blad .rijen2 td{border:0;padding:.24em 0}
+.blad .rijen2 td:first-child{width:46%;color:#5b6064}
+.blad .rijen2 td:last-child{padding-left:.6em;text-align:left;font-weight:500}
+.blad .breed2 .rijen2 td:first-child{width:36%}
+.blad .bol{display:inline-block;width:1.7em;height:1em;vertical-align:-.15em;margin-right:.45em;background:center/cover no-repeat}
+.blad .sec{margin-top:1.5em}
+.blad.dicht{line-height:1.3}
+.blad.dicht td{padding:.14em 0}
+.blad.dicht .sec,.blad.dicht .titel{margin-top:1em}
+.blad.dicht .tegels{gap:.7em .9em}
+.blad td small{display:block;font-size:.88em;line-height:1.35;color:#686d71}
+.blad .prijs tr.som td{font-weight:700;font-size:1.25em;padding:.55em 0;border:solid #33373a;border-width:.9pt 0}
+.blad .prijs .gt+.som td{border-top-width:.9pt}
+.blad .prijs .som+tr td{padding-top:.9em}
+.blad .grow{flex:1 1 0;min-height:0}
+.blad .pf{display:flex;justify-content:space-between;gap:1em;margin-top:1.2em;font-size:.88em}
+.blad .kader{display:flex;justify-content:space-between;align-items:center;gap:2em;margin-top:1.4em;padding:1.3em 1.5em;background:#686d71;color:#fff}
+.blad .kader .lbl{font-size:1.4em;font-weight:600;line-height:1.2}
+.blad .kader .amt{font-size:2.4em;font-weight:700;letter-spacing:-.02em;white-space:nowrap;line-height:1}
+.blad .kol{line-height:1.5}
+.blad .kol h4{margin:.7em 0 .1em;font-size:1em;font-weight:700;break-after:avoid}
+.blad .kol h4:first-child{margin-top:0}
+.blad .kol p{margin:0}
+.blad .teken{display:grid;grid-template-columns:1fr 1fr;gap:2.6em;margin-top:1.4em}
+.blad .teken>div{display:flex;flex-direction:column;justify-content:space-between;min-height:7.4em}
+.blad .teken .box{border-top:.75pt solid #33373a;padding-top:.3em}
+
+@media(min-width:1024px) and (max-width:1699px){.cijfers{grid-template-columns:repeat(3,auto);justify-content:space-between}.cijfers i{font-size:13px}.cijfers b{font-size:17px}}
+@media(max-width:1699px){.keuzes:not(:has(.kaartje)){padding:4px 18px}.keuzes:not(:has(.kaartje)) .vak{gap:12px}.staal{width:50px;height:36px}}
+@media(max-width:1699px){.lijst button{grid-template-columns:minmax(0,1fr) auto 10px;gap:0 12px}.lijst .wat{grid-column:1/-1;font-size:14px}.lijst .wat:empty{display:none}}
+@media(max-width:1279px){.stappen button{font-size:14px}.stappen ol{gap:12px}}
+@media(min-width:1024px) and (max-width:1359px){:root{--kop:108px}.kop{flex-wrap:wrap;gap:0 16px;align-content:space-between;padding-top:14px}.kop .logo{margin-right:auto}.stappen{order:3;width:100%;height:46px;margin:0}.stappen ol{gap:26px}}
+@media(max-width:1023px){
+:root{--a:19px;--kop:106px;--balk:80px}
+.kop{flex-wrap:wrap;gap:0 16px;align-content:space-between;padding-top:15px}
+.kop .logo{margin-right:auto}
+.stappen{order:3;width:100%;height:52px;margin:0}
+.stappen ol{justify-content:space-between;gap:0}
+.stappen button{min-width:32px;justify-content:center}
+.werk{display:block}
+.podium{position:relative;top:0}
+.beeld{aspect-ratio:16/10;min-height:0;max-height:none}
+.aanzichten button{color:var(--ink)}
+.aanzichten button[aria-pressed=true]{font-weight:600}
+.aanzichten button[aria-pressed=true]::after{height:3px;background:var(--rood)}
+.aanzichten{flex:1;overflow-x:auto;gap:22px;margin:0 calc(var(--rand)*-1);padding:0 var(--rand)}
+.podium:has(.aanzichten:empty):has(.fotonoot[hidden]) .beeld{max-height:none}
+.onderfoto:has(.fotonoot:not([hidden])){flex-wrap:wrap;gap:0;padding-bottom:10px}
+.paneel{padding:26px var(--rand) 36px}
+.balk .num{font-size:25px}
+.b{padding:10px 24px}
+.rooster{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gegevens .binnen{grid-template-columns:1fr}
+.mini{display:none}
+}
+@media(max-width:699px){
+.stappen li:last-child .nr{display:inline}
+.stappen button:not([aria-current]) .nr{margin:0;font-weight:500;color:inherit}
+.stappen button:not([aria-current]) .nm{display:none}
+.stappen button[aria-current] .nr{margin-right:7px}
+.vak{gap:12px}
+.staal{width:54px;height:36px}
+.keuzes:not(:has(.kaartje)){padding:2px 18px}
+.vak.kaartje{padding:20px 18px 18px}
+.lijstkaart{padding:12px 18px 20px}
+#inruilvelden{padding:18px}
+.vak.kaartje{gap:0 14px}
+.balk .num{font-size:22px}
+.balk .lab{font-size:12px;white-space:nowrap}
+.balk .b{min-width:0;padding:10px 13px;font-size:14px}
+.rooster{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}
+.rooster .naam{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.acc .naam{font-size:16px}
+.wiel{grid-template-columns:1fr}
+.wiel>div+div{margin-top:14px}
+.v2,.v3,.v4{grid-column:span 3}
+.v6b{grid-column:1/-1}
+.obalk .b{min-width:0;padding:10px 14px;font-size:14px;min-height:46px}
+.groepen{columns:1}
+#uitrusting header{padding:16px 20px}#uitrusting .inh{padding:0 20px 24px}#uitrusting td,#uitrusting th{font-size:14px;padding-right:8px}
+.venster{padding:24px}
+}
+@media(max-width:359px){.kop .logo{height:20px}.kop{padding-top:19px}.stappen button{min-width:22px;font-size:13px}.stappen button[aria-current] .nr{margin-right:5px}.balk .b{padding:10px 13px}.staal{width:54px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+@page{size:A4;margin:0}
+@media print{
+html,body{background:#fff}
+body>*:not(#offerte){display:none!important}
+#offerte{display:block!important;background:#fff;padding:0;min-height:0}
+.obalk{display:none}
+.vellen{display:block;padding:0;zoom:1!important}
+.blad{box-shadow:none;break-after:page;break-inside:avoid}
+.blad:last-child{break-after:auto}
+}
+</style>
+</head>
+<body data-stap="uitvoering">
+
+<header class="kop">
+  <img class="logo" src="beeld/merk-byd-adg-kleur.svg" alt="BYD en ADG Groep">
+  <nav class="stappen" aria-label="Stappen"><ol id="stappenlijst"></ol></nav>
+  <a class="test" id="terugmodule" href="/" hidden>Sluiten</a>
+  <span class="test">Testversie</span>
+</header>
+
+<main id="inhoud">
+  <div class="werk">
+    <div class="podium" id="podium">
+      <div class="beeld" id="beeld" role="img" aria-label=""></div>
+      <div class="onderfoto"><div class="aanzichten" id="aanzichten" role="group" aria-label="Aanzicht"></div>
+      <p class="fotonoot" id="fotonoot" hidden></p></div>
+    </div>
+    <section class="paneel" id="paneel">
+      <div id="dyn"></div>
+      <form id="inruilvelden" autocomplete="off" hidden onsubmit="return false">
+        <div class="veld"><label for="i_kenteken">Kenteken</label><div class="plaat"><input id="i_kenteken" type="text" maxlength="8" autocapitalize="characters" spellcheck="false"></div><p class="veldnoot" id="rdwnoot" role="status"></p></div>
+        <div class="veld"><label for="i_model">Merk en model</label><input id="i_model" type="text"></div>
+        <div class="veld"><label for="i_km">Kilometerstand</label><div class="metkm"><input id="i_km" type="text" inputmode="numeric" maxlength="7"><span>km</span></div></div>
+      </form>
+    </section>
+  </div>
+  <form class="gegevens" id="gegevens" autocomplete="off" hidden onsubmit="return false">
+    <div class="binnen">
+      <div><h2>Uw gegevens</h2>
+        <div class="mini"><img id="miniimg" alt=""><div class="kr"><span class="naam" id="mininaam"></span><span class="pr" id="miniprijs"></span></div><dl class="paren" id="miniregel"></dl></div></div>
+      <div class="formkaart">
+        <div class="velden">
+          <div class="veld v2"><label for="k_aanhef">Aanhef</label><select id="k_aanhef"><option value="">Geen</option><option>De heer</option><option>Mevrouw</option><option>Familie</option></select></div>
+          <div class="veld v4 v6b"><label for="k_naam">Naam</label><input id="k_naam" type="text"></div>
+          <div class="veld v3"><label for="k_postcode">Postcode</label><input id="k_postcode" type="text" autocapitalize="characters" maxlength="7"></div>
+          <div class="veld v3"><label for="k_huisnr">Huisnummer</label><input id="k_huisnr" type="text"></div>
+          <div class="veld v3 v6b"><label for="k_straat">Straat</label><input id="k_straat" type="text"></div>
+          <div class="veld v3 v6b"><label for="k_plaats">Plaats</label><input id="k_plaats" type="text"></div>
+          <p class="veldnoot v6" id="adresnoot" role="status" hidden></p>
+          <div class="veld v3 v6b"><label for="k_email">E-mail</label><input id="k_email" type="email" inputmode="email"></div>
+          <div class="veld v3 v6b"><label for="k_tel">Telefoon</label><input id="k_tel" type="tel" inputmode="tel"></div>
+          <div class="veld v6"><label for="k_bedrijf">Bedrijf</label><input id="k_bedrijf" type="text"></div>
+          <fieldset class="veld v6"><legend>Vestiging</legend><div class="radio" id="vestigingen"></div></fieldset>
+          <div class="veld v6"><label for="v_adviseur">Adviseur</label><input id="v_adviseur" type="text"></div>
+        </div>
+        <div class="slot">
+          <button type="button" class="tk" data-actie="opnieuw">Opnieuw beginnen</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</main>
+
+<div class="balk" id="balk">
+  <div>
+    <div class="num" id="prijs" aria-live="polite"></div>
+    <div class="lab">Rijklaar, inclusief btw</div>
+  </div>
+  <div class="knoppen">
+    <button type="button" class="b" id="vorige">Vorige</button>
+    <button type="button" class="b b-r" id="volgende"></button>
+  </div>
+</div>
+
+<div id="offerte" hidden>
+  <div class="obalk">
+    <button type="button" class="b" id="terug">Terug</button>
+    <button type="button" class="b" id="verkoperknop">Verkoper</button>
+    <button type="button" class="b b-r" id="print">Print of bewaar als pdf</button>
+  </div>
+  <div class="vellen" id="vellen">
+    <div class="blad" id="blad1"></div>
+    <div class="blad" id="blad2"></div>
+    <div class="blad" id="blad3"></div>
+  </div>
+</div>
+
+<dialog id="verkoper" class="venster" aria-labelledby="verkoperkop">
+  <h2 id="verkoperkop">Voor de verkoper</h2>
+  <div class="veld"><label for="v_korting">Korting</label><input id="v_korting" type="text" inputmode="decimal" autocomplete="off" placeholder="€"></div>
+  <div class="veld" id="inruilbedragveld"><label for="i_bedrag">Inruilbedrag <span id="inruilauto"></span></label><input id="i_bedrag" type="text" inputmode="decimal" autocomplete="off" placeholder="€"></div>
+  <p class="betalen"><span>Toe te betalen</span><span id="betalen"></span></p>
+  <div class="knop"><button type="button" class="b b-r" data-sluit>Klaar</button></div>
+</dialog>
+<dialog id="uitrusting" aria-labelledby="uitrustingkop">
+  <header><h2 id="uitrustingkop">Uitrusting en specificaties</h2><button type="button" class="b" data-sluit>Sluiten</button></header>
+  <div class="inh" id="uitrustinginh"></div>
+</dialog>
+<dialog id="opnieuw" class="venster" aria-labelledby="opnieuwkop">
+  <h2 id="opnieuwkop">Alles wissen en opnieuw beginnen?</h2>
+  <div class="knop"><button type="button" class="b b-r" id="opnieuwja">Opnieuw beginnen</button><button type="button" class="b" data-sluit>Terug</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+"use strict";
+/* =====================================================================
+   INSTELLINGEN
+   Alles wat je zonder programmeur kunt aanpassen staat in dit blok.
+   Verander alleen de tekst tussen aanhalingstekens en de getallen.
+   Bedragen zijn euro's inclusief btw, zonder punt of euroteken.
+   Foto's staan in de map "beeld". De naam achter "foto" is de
+   bestandsnaam zonder ".webp".
+   ===================================================================== */
+const CONFIG = {
+  model: "BYD SEAL U DM-i",
+  prijslijst: "per 1-1-2026",
+
+  // De prijzen van de uitvoeringen zijn rijklaar. Deze afleverkosten zitten erin
+  // en staan op de offerte apart uitgesplitst. Samen zijn ze 1000 euro.
+  rijklaar: [
+    ["Kosten rijklaar maken", 874.65],
+    ["Inschrijving in het kentekenregister", 50],
+    ["Tenaamstelling", 7.85],
+    ["Recyclingbijdrage", 22.5],
+    ["Beheerbijdrage", 45]
+  ],
+
+  // cijfers = de zes getallen in het blok, plus = de regels met een vinkje. Bron: BYD-prijslijst SEAL U DM-i V1.2, 8 april 2026.
+  uitvoeringen: [
+    { id: "boost", naam: "Boost", prijs: 39620, vermogen: "160 kW / 217 pk", aandrijving: "voorwielaandrijving", bereik: "1.080 km WLTP, waarvan 80 km elektrisch", batterij: "18,3 kWh",
+      cijfers: [["217 pk", "Vermogen"], ["80 km", "Elektrisch"], ["1.080 km", "Totaal bereik"], ["8,9 sec.", "0 tot 100"], ["750 kg", "Trekgewicht"], ["FWD", "Aandrijving"]],
+      plus: ["Head-up display en 360 graden camera", "Stoelverwarming en -ventilatie", "Panoramadak, elektrisch te openen", "Draaibaar scherm van 15,6 inch"] },
+    { id: "design-awd", naam: "Design AWD", prijs: 47240, vermogen: "238 kW / 323 pk", aandrijving: "vierwielaandrijving", bereik: "870 km WLTP, waarvan 70 km elektrisch", batterij: "18,3 kWh",
+      cijfers: [["323 pk", "Vermogen"], ["70 km", "Elektrisch"], ["870 km", "Totaal bereik"], ["5,9 sec.", "0 tot 100"], ["1.300 kg", "Trekgewicht"], ["4x4", "Aandrijving"]],
+      plus: ["Alle uitrusting van de Boost", "Vierwielaandrijving", "Extra rijmodi Sand en Mud"] }
+  ],
+  // Energielabel, per periode: tot en met welke dag, Boost, Design AWD. Leeg = geen label op de offerte.
+  // Label A komt uit het kentekenregister van de RDW (24-12-2026). Vanaf 1-1-2027 geldt een nieuwe
+  // berekening (Staatsblad 2026, 165) waarin plug-in hybrides meestal B tot en met E krijgen.
+  // Vul de nieuwe letters in zodra BYD of de RDW ze bekendmaakt.
+  energielabel: [
+    ["2026-12-31", "A", "A"],
+    ["2029-12-31", "", ""]
+  ],
+  // Venster "Uitrusting en specificaties": wat, Boost, Design AWD.
+  specificaties: [
+    ["Vermogen", "160 kW / 217 pk", "238 kW / 323 pk"],
+    ["Aandrijving", "Voorwielen", "Vier wielen"],
+    ["0 tot 100 km/u", "8,9 sec.", "5,9 sec."],
+    ["Topsnelheid", "170 km/u", "180 km/u"],
+    ["Elektrische actieradius (WLTP)", "80 km", "70 km"],
+    ["Totale actieradius (WLTP)", "1.080 km", "870 km"],
+    ["Batterij", "18,3 kWh", "18,3 kWh"],
+    ["Laden aan de laadpaal", "11 kW, 15 tot 100% in 2 uur", "11 kW, 15 tot 100% in 2 uur"],
+    ["Snelladen", "18 kW, 30 tot 80% in 35 min.", "18 kW, 30 tot 80% in 35 min."],
+    ["Trekgewicht geremd", "750 kg", "1.300 kg"],
+    ["Bagageruimte", "425 tot 1.440 liter", "425 tot 1.440 liter"],
+    ["Rijmodi", "Eco, Normal, Sport, Snow", "Eco, Normal, Sport, Snow, Sand, Mud"]
+  ],
+  // Zit op beide uitvoeringen.
+  uitrusting: [
+    ["Comfort", ["Stoelverwarming en -ventilatie voor", "Stuurwielverwarming", "Elektrisch verstelbare voorstoelen", "Bestuurdersstoel met geheugen", "Airconditioning met twee zones", "Voorverwarmen via de BYD-app", "Key-less Entry en Start", "Elektrische achterklep"]],
+    ["Scherm en geluid", ["Draaibaar touchscreen van 15,6 inch", "Head-up display", "Instrumentenpaneel van 12,3 inch", "Apple CarPlay en Android Auto", "Infinity-geluid met 10 luidsprekers", "Twee draadloze telefoonladers", "Navigatie met live verkeer", "DAB+ en Spotify"]],
+    ["Exterieur", ["Panoramadak, elektrisch te openen", "19 inch lichtmetalen velgen", "Aluminium dakrails", "Ledkoplampen en ledachterlichten", "Donkere achterruiten", "Verwarmde, inklapbare spiegels"]],
+    ["Veiligheid", ["360 graden camera", "Adaptieve cruisecontrol", "Dodehoekbewaking", "Automatische noodrem", "Rijstrookassistent", "Verkeersbordherkenning", "Parkeersensoren voor en achter", "ISOFIX achter en op de passagiersstoel"]],
+    ["Laden", ["Laadkabel voor thuis en voor de laadpaal", "Vehicle to Load tot 3,3 kW, met kabel"]]
+  ],
+
+  // id = het deel van de bestandsnaam van de foto's
+  lakken: [
+    { id: "time-grey", naam: "Time Grey", prijs: 0 },
+    { id: "snow-white", naam: "Snow White", prijs: 1100 },
+    { id: "obsidian-black", naam: "Obsidian Black", prijs: 1100 },
+    { id: "boundless-cloud", naam: "Boundless Cloud", prijs: 1100 },
+    { id: "tian-qing", naam: "Tian Qing Blue", prijs: 1100 }
+  ],
+  // fotos = de namen van de interieurfoto's, in volgorde van de bestandsnummers
+  interieurs: [
+    { id: "black", naam: "Black", prijs: 0, fotos: ["Dashboard", "Voorstoelen", "Achterbank", "Panoramadak", "Laadruimte", "Scherm"] },
+    { id: "black-brown", naam: "Black & Brown", prijs: 0, fotos: ["Dashboard", "Voorstoelen", "Achterbank", "Panoramadak", "Laadruimte", "Scherm"] }
+  ],
+
+  // Stap "Black Edition". offerte = de regel zoals hij op de offerte komt.
+  uiterlijk: [
+    { id: "standaard", naam: "Standaard", prijs: 0, plus: [] },
+    { id: "ontchroomd", naam: "Ontchroomd", prijs: 1500, plus: ["Alle chroom in zwart"], offerte: "Ontchromen" },
+    { id: "black", naam: "Black Edition", prijs: 5000, plus: ["20 inch zwarte velgen met zomerbanden", "Alle chroom in zwart", "Rode remklauwen"],
+      offerte: "Black Edition (ADG Pakket): 20 inch zwarte velgen met zomerbanden, ontchromen en rode remklauwen" }
+  ],
+  // Accessoires met foto, in de volgorde waarin ze getoond worden.
+  accessoires: [
+    { id: "dashcam", naam: "Dashcam voor, incl. montage", prijs: 275, foto: "acc-dashcam" },
+    { id: "trekhaak", naam: "Trekhaak, incl. montage", prijs: 1450, foto: "acc-trekhaak" },
+    { id: "ramen", naam: "Ramen tinten", prijs: 400, foto: "acc-ramen" },
+    { id: "vloermatten", naam: "Rubber vloermatten", prijs: 85, foto: "acc-vloermatten" },
+    { id: "kofferbakmat", naam: "Rubber kofferbakmat", prijs: 95, foto: "acc-kofferbakmat" },
+    { id: "dakdragers", naam: "Dakdragers", prijs: 150, foto: "acc-dakdragers" },
+    { id: "velgen20", naam: "20 inch zwarte velgen", prijs: 3500, foto: "acc-velgen-20",
+      keuze: [["zomer", "Zomerbanden", "met zomerbanden"], ["allseason", "All-season", "met all-season banden"], ["winter", "Winterbanden", "met winterbanden"]] },
+    { id: "remklauwen", naam: "Rode remklauwen", prijs: 350, foto: "acc-remklauwen" }
+  ],
+
+  // Staat vooraf aan en is uit te zetten, net als in de offertemodule. [X] = nog aan te leveren.
+  pakket: [
+    { id: "mastercare", naam: "Mastercare Lakverzegeling", prijs: 229,
+      uitleg: "Een beschermlaag op de lak. Vuil en water krijgen minder grip en wassen kost minder tijd." },
+    { id: "dap", naam: "Dealerafleverpakket BYD", prijs: 229,
+      uitleg: "Voor de aflevering van uw nieuwe BYD. Inhoud: [X]" },
+    { id: "calamiteit", naam: "Calamiteitenpakket", prijs: 75,
+      uitleg: "Voor pech of een ongeval onderweg. Inhoud: [X]" }
+  ],
+  pakketFoto: "acc-mastercare",
+
+  // Van een groep kan er hooguit één gekozen worden.
+  velgen19: { naam: "19 inch zwarte velgen", foto: "acc-velgen-19", keuze: [
+    ["zomer", "Bestaande zomerbanden", 1750, "met bestaande zomerbanden"], ["allseason", "All-season", 2650, "met all-season banden"], ["winter", "Winterbanden", 2750, "met winterbanden"]] },
+  banden: { naam: "Nieuwe banden, met inruil huidige set", prijs: 850, foto: "acc-banden", keuze: [
+    ["winter", "Winterbanden"], ["zomer", "Zomerbanden"], ["allseason", "All-season"]] },
+  los: [
+    { id: "nfc", naam: "NFC-kaart", prijs: 75, foto: "acc-nfc-kaart" },
+    { id: "marter", naam: "Marterverjager", prijs: 90, foto: "acc-marterverjager" },
+    { id: "opslag", naam: "Bandenopslag, per wissel", prijs: 99, foto: "acc-bandenopslag" }
+  ],
+
+  vestigingen: [
+    { id: "Meppel-Zwolle", naam: "BYD Meppel-Zwolle", adres: "Blankenstein 510, 7943 PA Meppel", tel: "0522 557 020" },
+    { id: "Groningen", naam: "BYD Groningen", adres: "Koldingweg 29, 9723 HL Groningen", tel: "050 549 5060" }
+  ],
+  // Overgenomen uit de offertemodule.
+  garantie: [
+    ["Fabrieksgarantie", "6 jaar of 150.000 km na datum deel 1"],
+    ["Aandrijflijn (motor + ECU)", "8 jaar of 150.000 km"],
+    ["Tractiebatterij", "8 jaar of 250.000 km (SOH 70%)"]
+  ],
+  offertenummer: "TEST",
+  geldigDagen: 7,
+  testregel: "Testversie, geen geldige offerte"
+};
+/* ===== Einde instellingen. Hieronder staat de werking van de pagina. ===== */
+
+const STAPPEN = [
+  { id: "uitvoering", titel: "Uitvoering", vraag: "Kies uw uitvoering" },
+  { id: "lak", titel: "Kleur", vraag: "Kies uw kleur" },
+  { id: "interieur", titel: "Interieur", vraag: "Kies uw interieur" },
+  { id: "uiterlijk", titel: "Black Edition", vraag: "Black Edition" },
+  { id: "accessoires", titel: "Accessoires", vraag: "Accessoires" },
+  { id: "pakket", titel: "Afleverpakket", vraag: "Afleverpakket" },
+  { id: "inruil", titel: "Inruil", vraag: "Uw huidige auto" },
+  { id: "overzicht", titel: "Overzicht", vraag: "Uw SEAL U DM-i" }
+];
+const stapNr = (id) => STAPPEN.findIndex((s) => s.id === id);
+const AUTO_AANZICHT = { "1": "Schuin voor", "2": "Voorkant", "3": "Achterkant", "4": "Zijkant", velg: "Velg" };
+const NB = "\u00a0";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const eur = (n) => (n < 0 ? "-" : "") + "€" + NB + Math.abs(Math.round(n)).toLocaleString("nl-NL");
+const eurC = (n) => (n < 0 ? "-" : "") + "€" + NB + Math.abs(n).toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const vind = (lijst, id) => lijst.find((x) => x.id === id);
+const som = (lijst) => lijst.reduce((t, x) => t + x.prijs, 0);
+const meer = (p) => (p ? "+" + NB + eur(p) : "Inbegrepen");
+
+/* Het energielabel dat vandaag geldt, als de pijl van het officiele etiket. */
+const LABELKLEUR = { A: "#00ff00", B: "#59ff00", C: "#a5ff00", D: "#ffff00", E: "#ff9f00", F: "#ff5a00", G: "#ff0000" };
+function energielabel(uitvoering) {
+  const nu = new Date(), dag = nu.getFullYear() + "-" + String(nu.getMonth() + 1).padStart(2, "0") + "-" + String(nu.getDate()).padStart(2, "0");
+  const rij = CONFIG.energielabel.find((x) => dag <= x[0]), letter = rij ? rij[CONFIG.uitvoeringen.findIndex((x) => x.id === uitvoering) + 1] : "";
+  return LABELKLEUR[letter] ? '<svg class="elabel" viewBox="0 0 166 66" role="img" aria-label="Energielabel ' + letter + '"><path fill="' + LABELKLEUR[letter] + '" d="M0 33 31 0h135v66H31z"/><text x="98" y="52" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="53">' + letter + "</text></svg>" : "";
+}
+
+function beginStaat() {
+  return {
+    scherm: "stappen", stap: 0, terug: false,
+    k: { uitvoering: "boost", lak: "time-grey", interieur: "black", uiterlijk: "standaard" },
+    acc: {}, banden20: "zomer", velgen19: "", banden: "", los: {},
+    pakket: { mastercare: true, dap: true, calamiteit: true }, pakketGezien: false, inruil: false, bijGegevens: false,
+    aanzicht: "1", intNr: 1
+  };
+}
+let staat = beginStaat();
+
+/* ---------- rekenen ---------- */
+const isBlack = () => staat.k.uiterlijk === "black";
+/* Alle prijsregels van de samenstelling. Het totaal is altijd de som hiervan. */
+function regels() {
+  const u = vind(CONFIG.uitvoeringen, staat.k.uitvoering), l = vind(CONFIG.lakken, staat.k.lak);
+  const i = vind(CONFIG.interieurs, staat.k.interieur), ui = vind(CONFIG.uiterlijk, staat.k.uiterlijk);
+  const r = [
+    { groep: "uitvoering", naam: u.naam, prijs: u.prijs },
+    { groep: "lak", naam: l.naam, prijs: l.prijs },
+    { groep: "interieur", naam: i.naam, prijs: i.prijs },
+    { groep: "uiterlijk", naam: ui.naam, prijs: ui.prijs, offerte: ui.offerte }
+  ];
+  CONFIG.accessoires.forEach((a) => {
+    if (!staat.acc[a.id]) return;
+    const k = a.keuze && a.keuze.find((x) => x[0] === staat.banden20);
+    r.push({ groep: "acc", id: a.id, naam: a.naam + (k ? " " + k[2] : ""), prijs: a.prijs, foto: a.foto });
+  });
+  if (staat.velgen19) {
+    const k = CONFIG.velgen19.keuze.find((x) => x[0] === staat.velgen19);
+    r.push({ groep: "acc", id: "velgen19", naam: CONFIG.velgen19.naam + " " + k[3], prijs: k[2] });
+  }
+  if (staat.banden) {
+    const k = CONFIG.banden.keuze.find((x) => x[0] === staat.banden);
+    r.push({ groep: "acc", id: "banden", naam: "Nieuwe " + (k[0] === "allseason" ? "all-season banden" : k[1].toLowerCase()) + ", met inruil huidige set", prijs: CONFIG.banden.prijs });
+  }
+  CONFIG.los.forEach((a) => { if (staat.los[a.id]) r.push({ groep: "acc", id: a.id, naam: a.naam, prijs: a.prijs }); });
+  CONFIG.pakket.forEach((p) => { if (staat.pakket[p.id]) r.push({ groep: "pakket", id: p.id, naam: p.naam, prijs: p.prijs }); });
+  return r;
+}
+const totaal = () => som(regels());
+const pakketSom = () => som(regels().filter((x) => x.groep === "pakket"));
+const losPakket = () => vind(CONFIG.uiterlijk, "ontchroomd").prijs + vind(CONFIG.accessoires, "velgen20").prijs + vind(CONFIG.accessoires, "remklauwen").prijs;
+const voordeel = () => losPakket() - vind(CONFIG.uiterlijk, "black").prijs;
+/* Los gekozen wat samen de Black Edition is: dan stellen we het pakket voor. */
+const voorstelNodig = () => staat.k.uiterlijk === "ontchroomd" && staat.acc.velgen20 && staat.banden20 === "zomer" && staat.acc.remklauwen;
+
+function bedragUit(tekst) {
+  let t = String(tekst || "").replace(/[^\d.,]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
+  const n = parseFloat(t);
+  return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0;
+}
+const korting = () => bedragUit($("v_korting").value);
+const inruil = () => staat.inruil ? bedragUit($("i_bedrag").value) : 0;
+const teBetalen = () => totaal() - korting() - inruil();
+
+/* ---------- uitsluitingen ---------- */
+function kiesUiterlijk(id) {
+  staat.k.uiterlijk = id;
+  if (id !== "black") return;
+  const weg = [];
+  if (staat.acc.velgen20) { delete staat.acc.velgen20; weg.push("de losse 20 inch velgen"); }
+  if (staat.acc.remklauwen) { delete staat.acc.remklauwen; weg.push("de losse rode remklauwen"); }
+  if (staat.velgen19) { staat.velgen19 = ""; weg.push("de 19 inch velgen"); }
+  if (weg.length) meld("De Black Edition heeft 20 inch velgen en rode remklauwen. Daarom vervallen " + weg.join(" en ") + ".");
+}
+function wisselAcc(id) {
+  if (isBlack() && (id === "velgen20" || id === "remklauwen")) return;
+  if (staat.acc[id]) { delete staat.acc[id]; return; }
+  staat.acc[id] = true;
+  if (id === "velgen20" && staat.velgen19) { staat.velgen19 = ""; meld("De 19 inch velgen vervallen, u kiest nu 20 inch."); }
+}
+function kies19(k) {
+  if (isBlack()) return;
+  staat.velgen19 = staat.velgen19 === k ? "" : k;
+  if (staat.velgen19 && staat.acc.velgen20) { delete staat.acc.velgen20; meld("De 20 inch velgen vervallen, u kiest nu 19 inch."); }
+}
+function naarBlack() {
+  kiesUiterlijkStil();
+  meld("U heeft nu de Black Edition en bespaart " + eur(voordeel()) + ".");
+}
+function kiesUiterlijkStil() { staat.k.uiterlijk = "black"; delete staat.acc.velgen20; delete staat.acc.remklauwen; staat.velgen19 = ""; }
+
+/* ---------- beeld ---------- */
+/* Welke foto hoort bij de samenstelling. Ontchroomd met losse 20 inch velgen en rode
+   remklauwen ziet er hetzelfde uit als de Black Edition. */
+function fotoStand() {
+  if (isBlack()) return "black";
+  if (staat.k.uiterlijk === "ontchroomd" && staat.acc.velgen20 && staat.acc.remklauwen) return "black";
+  return staat.k.uiterlijk;
+}
+function fotoWijktAf() {
+  if (fotoStand() === "black") return "";
+  if (staat.acc.velgen20 || staat.velgen19) return "Foto met standaardvelgen";
+  if (staat.acc.remklauwen) return "Foto zonder rode remklauwen";
+  return "";
+}
+/* Alleen aanzichten waar voor deze stand een foto van bestaat. */
+function autoAanzichten() {
+  const s = fotoStand();
+  if (s === "standaard") return ["1", "2", "3", "4", "velg"];
+  return ["1", "2", "3", "4"];
+}
+const autoPad = (nr) => nr === "velg" ? "beeld/velg-" + staat.k.lak + ".webp" : "beeld/auto-" + staat.k.lak + "-" + fotoStand() + "-" + nr + ".webp";
+const stapId = () => STAPPEN[staat.stap].id;
+function beeldNu() {
+  const lak = vind(CONFIG.lakken, staat.k.lak).naam;
+  if (stapId() === "interieur") {
+    const i = vind(CONFIG.interieurs, staat.k.interieur);
+    if (staat.intNr > i.fotos.length) staat.intNr = 1;
+    return { src: "beeld/int-" + i.id + "-" + staat.intNr + ".webp", soort: "vol", tekst: "Interieur " + i.naam + ", " + i.fotos[staat.intNr - 1].toLowerCase(),
+      lijst: i.fotos.map((n, x) => [String(x + 1), n]), nu: String(staat.intNr) };
+  }
+  if (stapId() === "pakket") return { src: "beeld/" + CONFIG.pakketFoto + ".webp", soort: "vol", tekst: "Waterdruppels op verzegelde lak", lijst: [], nu: "" };
+  const az = autoAanzichten();
+  if (!az.includes(staat.aanzicht)) staat.aanzicht = "1";
+  const a = staat.aanzicht;
+  return { src: autoPad(a), soort: a === "velg" ? "velg" : "auto", tekst: CONFIG.model + " in " + lak + ", " + AUTO_AANZICHT[a].toLowerCase(),
+    lijst: az.map((x) => [x, AUTO_AANZICHT[x]]), nu: a };
+}
+const geladen = new Map();
+function laad(src) {
+  if (!geladen.has(src)) geladen.set(src, new Promise((ok, mis) => {
+    const im = new Image(); im.onload = () => ok(im); im.onerror = () => { geladen.delete(src); mis(new Error(src)); }; im.src = src;
+  }));
+  return geladen.get(src);
+}
+const beeldEl = $("beeld");
+let beeldVraag = 0, beeldSrc = "";
+/* Het nieuwe beeld wordt eerst geladen en komt dan zacht over het oude heen. Het oude
+   blijft staan tot het nieuwe er is, dus er is nooit een lege tussenstand. */
+function toonBeeld(direct) {
+  const b = beeldNu(), mijn = ++beeldVraag;
+  beeldEl.setAttribute("aria-label", b.tekst);
+  const noot = stapId() === "interieur" ? "" : stapId() === "pakket" ? "Mastercare Lakverzegeling" : fotoWijktAf();
+  $("fotonoot").textContent = noot; $("fotonoot").hidden = !noot;
+  $("aanzichten").innerHTML = b.lijst.length > 1 ? b.lijst.map((x) =>
+    '<button type="button" data-t="' + esc(x[1]) + '" data-az="' + x[0] + '" aria-pressed="' + (x[0] === b.nu) + '">' + esc(x[1]) + "</button>").join("") : "";
+  if (b.src === beeldSrc) return;
+  if (direct) { beeldEl.textContent = ""; beeldSrc = ""; }
+  laad(b.src).then(() => {
+    if (mijn !== beeldVraag) return;
+    const laag = document.createElement("img");
+    laag.className = "laag"; laag.alt = ""; if (direct) laag.style.transition = "none"; laag.dataset.soort = b.soort; laag.src = b.src;
+    beeldSrc = b.src;
+    beeldEl.appendChild(laag);
+    const klaar = () => { while (laag.previousElementSibling) laag.previousElementSibling.remove(); };
+    laag.getBoundingClientRect();
+    laag.classList.add("zicht");
+    setTimeout(klaar, 700);
+    laadVooruit();
+  }).catch(() => {});
+}
+/* Haalt alvast de foto's op die waarschijnlijk hierna komen. */
+function laadVooruit() {
+  const lijst = [];
+  if (stapId() === "interieur") CONFIG.interieurs.forEach((i) => lijst.push("beeld/int-" + i.id + "-1.webp"));
+  else {
+    autoAanzichten().forEach((a) => lijst.push(autoPad(a)));
+    const s = fotoStand();
+    if (stapId() === "lak") CONFIG.lakken.forEach((l) => lijst.push("beeld/auto-" + l.id + "-" + s + "-1.webp"));
+    if (stapId() === "uiterlijk") ["standaard", "ontchroomd", "black"].forEach((x) => lijst.push("beeld/auto-" + staat.k.lak + "-" + x + "-1.webp"));
+  }
+  setTimeout(() => lijst.forEach((s) => laad(s).catch(() => {})), 200);
+}
+$("aanzichten").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (stapId() === "interieur") staat.intNr = Number(b.dataset.az); else staat.aanzicht = b.dataset.az;
+  toonBeeld();
+});
+
+/* ---------- prijsbalk en melding ---------- */
+/* Het afleverpakket telt in de balk mee vanaf de stap waar de klant het ziet. Op het
+   overzicht en de offerte zit het er altijd in. */
+function tekenPrijs() {
+  $("prijs").textContent = eur(totaal() - (staat.pakketGezien ? 0 : pakketSom()));
+  const laatste = staat.stap === STAPPEN.length - 1;
+  $("vorige").hidden = staat.stap === 0;
+  $("volgende").textContent = laatste ? (staat.bijGegevens || w("k_naam") ? "Bekijk offerte" : "Uw gegevens") : staat.terug ? "Naar overzicht" : "Volgende";
+}
+let toastTimer = 0;
+function meld(tekst) {
+  const t = $("toast"); t.textContent = tekst; t.classList.add("zicht");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("zicht"), 5000);
+}
+
+/* ---------- stappen tekenen ---------- */
+const kopStap = (s) => '<h1 id="stapkop" tabindex="-1">' + esc(s.vraag) + "</h1>";
+const vinkjes = (lijst) => lijst.length ? '<ul class="vink">' + lijst.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+function optie(groep, id, aan, klas, inhoud) {
+  return '<label class="optie"><input type="radio" name="' + groep + '" value="' + id + '"' + (aan ? " checked" : "") + '><span class="vak' + klas + '"><i class="rad"></i>' + inhoud + "</span></label>";
+}
+const kaartje = (groep, o, prijs, extra) => optie(groep, o.id, staat.k[groep] === o.id, " kaartje",
+  '<span><span class="kr"><span class="naam">' + esc(o.naam) + '</span><span class="pr">' + prijs + "</span></span>" + vinkjes(o.plus) + (extra || "") + "</span>");
+function schakel(soort, p, aan) {
+  return '<label class="optie"><input type="checkbox" data-' + soort + '="' + p.id + '"' + (aan ? " checked" : "") + '><span class="vak"><i class="rond"></i><span class="naam">' + esc(p.naam) + (p.uitleg ? '<small>' + esc(p.uitleg) + "</small>" : "") + '</span><span class="pr">' + meer(p.prijs) + "</span></span></label>";
+}
+function tekenKeuze(s) {
+  let opties = "";
+  if (s.id === "uitvoering") {
+    opties = CONFIG.uitvoeringen.map((u) => '<div class="optie"><input type="radio" name="uitvoering" value="' + u.id + '" aria-label="' + esc(u.naam) + '"' + (staat.k.uitvoering === u.id ? " checked" : "") + '><div class="vak kaartje"><i class="rad"></i><div><div class="kr"><span class="naam">' + esc(u.naam) + '</span><span class="pr">' + eur(u.prijs) + "</span></div>"
+      + '<div class="cijfers">' + u.cijfers.map((c) => "<div><b>" + esc(c[0]) + "</b><i>" + esc(c[1]) + "</i></div>").join("") + "</div>" + vinkjes(u.plus)
+      + '<button type="button" class="tk" data-actie="uitrusting">Alle specificaties</button></div></div></div>').join("");
+  } else if (s.id === "lak" || s.id === "interieur") {
+    const lijst = s.id === "lak" ? CONFIG.lakken : CONFIG.interieurs, map = s.id === "lak" ? "staalvlak-lak-" : "staalvlak-int-";
+    opties = lijst.map((o) => optie(s.id, o.id, staat.k[s.id] === o.id, "",
+      '<img class="staal" src="beeld/' + map + o.id + '.webp" alt=""><span class="naam">' + esc(o.naam) + '</span><span class="pr">' + meer(o.prijs) + "</span>")).join("");
+  } else if (s.id === "uiterlijk") {
+    opties = CONFIG.uiterlijk.map((o) => kaartje("uiterlijk", o, meer(o.prijs), o.id === "black" ? '<span class="winst">' + eur(voordeel()) + " voordeel</span>" : "")).join("");
+  } else if (s.id === "pakket") {
+    return kopStap(s) + '<div class="keuzes pak">' + CONFIG.pakket.map((p) => schakel("pakket", p, staat.pakket[p.id])).join("") + "</div>";
+  } else if (s.id === "inruil") {
+    opties = optie("inruil", "nee", !staat.inruil, "", '<span class="naam">Geen inruil</span>') + optie("inruil", "ja", staat.inruil, "", '<span class="naam">Ik ruil mijn auto in</span>');
+  }
+  return kopStap(s) + '<fieldset class="keuzes"><legend class="vh">' + esc(s.vraag) + "</legend>" + opties + "</fieldset>";
+}
+function voorstelHtml() {
+  if (!voorstelNodig()) return "";
+  return '<div class="voorstel"><p>Uw keuzes samen als Black Edition</p><button type="button" class="b b-r" data-actie="black" data-sleutel="black">Bespaar ' + eur(voordeel()) + "</button></div>";
+}
+function chips(soort, lijst, nu, uit) {
+  return '<div class="chips">' + lijst.map((k) => '<button type="button" class="chip" data-' + soort + '="' + k[0] + '" data-sleutel="' + soort + ":" + k[0] + '" aria-pressed="' + (nu === k[0]) + '"' + (uit ? " disabled" : "") + ">"
+    + esc(k[1]) + (typeof k[2] === "number" ? " <b>" + meer(k[2]) + "</b>" : "") + "</button>").join("") + "</div>";
+}
+function tekenAccessoires(s) {
+  const kaarten = CONFIG.accessoires.map((a) => {
+    const inb = isBlack() && (a.id === "velgen20" || a.id === "remklauwen"), aan = inb || !!staat.acc[a.id];
+    return '<li><button type="button" class="acc" data-acc="' + a.id + '" data-sleutel="acc:' + a.id + '" aria-pressed="' + aan + '"' + (inb ? " disabled" : "") + '><span class="f"><img src="beeld/' + a.foto + '.webp" alt=""></span>'
+      + '<span class="o"><span class="t"><span class="naam">' + esc(a.naam) + '</span><span class="pr">' + (inb ? "In uw Black Edition" : meer(a.prijs)) + '</span></span><i class="rond"></i></span></button>'
+      + (a.keuze && aan && !inb ? chips("banden20", a.keuze, staat.banden20) : "") + "</li>";
+  }).join("");
+  return kopStap(s) + voorstelHtml() + '<ul class="rooster">' + kaarten + "</ul>"
+    + '<section class="blok"><h2>Velgen en banden</h2><div class="wiel">'
+    + (isBlack() ? "" : '<div><img src="beeld/' + CONFIG.velgen19.foto + '.webp" alt=""><div><span class="naam">' + esc(CONFIG.velgen19.naam) + "</span>" + chips("velgen19", CONFIG.velgen19.keuze, staat.velgen19) + "</div></div>")
+    + '<div><img src="beeld/' + CONFIG.banden.foto + '.webp" alt=""><div><span class="naam">' + esc(CONFIG.banden.naam) + '</span><span class="pr">' + meer(CONFIG.banden.prijs) + "</span>" + chips("banden", CONFIG.banden.keuze, staat.banden) + "</div></div></div>"
+    + '</section><section class="blok"><h2>Extra</h2><ul class="rooster drie">' + CONFIG.los.map((p) => '<li><label class="acc los"><input type="checkbox" data-los="' + p.id + '"' + (staat.los[p.id] ? " checked" : "") + '><span class="f"><img src="beeld/' + p.foto + '.webp" alt=""></span><span class="o"><span class="t"><span class="naam">' + esc(p.naam) + '</span><span class="pr">' + meer(p.prijs) + '</span></span><i class="rond"></i></span></label></li>').join("") + '</ul></section><p class="impressie">Foto\'s zijn een impressie</p>';
+}
+function tekenOverzicht(s) {
+  const r = regels(), g = (naam) => r.filter((x) => x.groep === naam);
+  const staal = (f) => '<img class="staal" src="beeld/' + f + '.webp" alt="">';
+  const rij = (wat, stap, lijst, beeld) => (lijst.length ? lijst : [{ naam: "Geen" }]).map((x, n) => '<button type="button" data-wijzig="' + stapNr(stap) + '" data-sleutel="wijzig:' + wat + n + '" aria-label="' + esc(wat + ": " + x.naam) + ', wijzig"><span class="wat">' + (n ? "" : wat) + '</span><span class="keus">' + (beeld || "") + esc(x.naam) + '</span><span class="pr">'
+    + (x.groep === "uitvoering" ? eur(x.prijs) : x.prijs ? meer(x.prijs) : "") + '</span><i class="pijl"></i></button>').join("");
+  const auto = w("i_model") || plaat(w("i_kenteken"));
+  return kopStap(s) + voorstelHtml() + '<div class="lijstkaart"><div class="lijst">'
+    + rij("Uitvoering", "uitvoering", g("uitvoering")) + rij("Kleur", "lak", g("lak"), staal("staalvlak-lak-" + staat.k.lak)) + rij("Interieur", "interieur", g("interieur"), staal("staalvlak-int-" + staat.k.interieur)) + rij("Uiterlijk", "uiterlijk", g("uiterlijk"))
+    + "<hr>" + rij("Accessoires", "accessoires", g("acc")) + "<hr>" + rij("Aflevering", "pakket", g("pakket"))
+    + "<hr>" + rij("Inruil", "inruil", staat.inruil ? [{ naam: auto || "Nog in te vullen" }] : [])
+    + '</div><div class="totaal"><span>Totaal rijklaar</span><b>' + eur(totaal()) + "</b></div></div>";
+}
+function toonUitrusting() {
+  const u = CONFIG.uitvoeringen;
+  $("uitrustinginh").innerHTML = "<table><thead><tr><th></th><th>" + esc(u[0].naam) + "</th><th>" + esc(u[1].naam) + "</th></tr></thead><tbody>"
+    + CONFIG.specificaties.map((x) => "<tr><th>" + esc(x[0]) + "</th><td>" + esc(x[1]) + "</td><td>" + esc(x[2]) + "</td></tr>").join("")
+    + (energielabel(u[0].id) && energielabel(u[1].id) ? "<tr><th>Energielabel</th><td>" + energielabel(u[0].id) + "</td><td>" + energielabel(u[1].id) + "</td></tr>" : "") + '</tbody></table><div class="groepen">'
+    + CONFIG.uitrusting.map((x) => "<section><h3>" + esc(x[0]) + "</h3>" + vinkjes(x[1]) + "</section>").join("") + "</div>";
+  $("uitrusting").showModal(); $("uitrusting").scrollTop = 0;
+}
+function tekenStappenbalk() {
+  $("stappenlijst").innerHTML = STAPPEN.map((s, i) => '<li><button type="button" data-stap="' + i + '"' + (i === staat.stap ? ' aria-current="step"' : i < staat.stap ? " data-klaar" : "") + '><span class="nr">' + (i + 1) + '</span><span class="nm" data-t="' + esc(s.titel) + '">' + esc(s.titel) + "</span></button></li>").join("");
+}
+function teken(focus, sleutel) {
+  const s = STAPPEN[staat.stap];
+  const wasDicht = document.body.dataset.stap === "accessoires";
+  document.body.dataset.stap = s.id;
+  if (s.id === "pakket" || s.id === "overzicht") staat.pakketGezien = true;
+  tekenStappenbalk();
+  $("dyn").innerHTML = s.id === "accessoires" ? tekenAccessoires(s) : s.id === "overzicht" ? tekenOverzicht(s) : tekenKeuze(s);
+  $("gegevens").hidden = s.id !== "overzicht";
+  if (s.id === "overzicht") {
+    $("miniimg").src = autoPad("1"); $("mininaam").textContent = CONFIG.model; $("miniprijs").textContent = eur(totaal());
+    $("miniregel").innerHTML = paren(gekozen());
+  }
+  $("inruilvelden").hidden = s.id !== "inruil" || !staat.inruil;
+  /* Bij de accessoires staat er geen grote foto. Daarna komt meteen de juiste in beeld. */
+  if (s.id !== "accessoires") toonBeeld(wasDicht);
+  else ["beeld/" + CONFIG.pakketFoto + ".webp", autoPad(staat.aanzicht)].forEach((x) => laad(x).catch(() => {}));
+  tekenPrijs(); tekenBetalen();
+  if (sleutel) { const el = document.querySelector('[data-sleutel="' + sleutel + '"]'); if (el) el.focus({ preventScroll: true }); }
+  else if (focus) { window.scrollTo(0, 0); $("stapkop").focus({ preventScroll: true }); }
+}
+/* De keuzes die de auto bepalen, elk met een label ervoor. */
+function gekozen() {
+  const u = vind(CONFIG.uiterlijk, staat.k.uiterlijk);
+  return [["Uitvoering", vind(CONFIG.uitvoeringen, staat.k.uitvoering).naam], ["Kleur", vind(CONFIG.lakken, staat.k.lak).naam], ["Interieur", vind(CONFIG.interieurs, staat.k.interieur).naam]].concat(u.prijs ? [["Uiterlijk", u.naam]] : []);
+}
+const paren = (lijst) => lijst.map((x) => "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>").join("");
+function tekenBetalen() { $("betalen").textContent = eurC(teBetalen()); }
+function naarStap(i, terug) { staat.stap = Math.max(0, Math.min(STAPPEN.length - 1, i)); staat.terug = !!terug && staat.stap < STAPPEN.length - 1; teken(true); }
+
+/* ---------- bediening ---------- */
+$("stappenlijst").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) naarStap(Number(b.dataset.stap)); });
+$("vorige").addEventListener("click", () => naarStap(staat.stap - 1));
+$("volgende").addEventListener("click", () => {
+  if (staat.stap === STAPPEN.length - 1) {
+    if (staat.bijGegevens || w("k_naam")) return toonOfferte();
+    staat.bijGegevens = true; tekenPrijs();
+    $("gegevens").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    $("k_naam").focus({ preventScroll: true });
+  }
+  else naarStap(staat.terug ? STAPPEN.length - 1 : staat.stap + 1);
+});
+$("paneel").addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.name === "inruil") { staat.inruil = el.value === "ja"; $("inruilvelden").hidden = !staat.inruil; if (staat.inruil) $("i_kenteken").focus(); return; }
+  if (el.type === "radio" && staat.k[el.name] !== undefined) {
+    if (el.name === "uiterlijk") kiesUiterlijk(el.value); else staat.k[el.name] = el.value;
+    if (el.name === "interieur") staat.intNr = 1;
+    toonBeeld(); tekenPrijs();
+  } else if (el.dataset.pakket) { staat.pakket[el.dataset.pakket] = el.checked; tekenPrijs(); }
+  else if (el.dataset.los) { staat.los[el.dataset.los] = el.checked; tekenPrijs(); }
+});
+$("gegevens").addEventListener("input", tekenPrijs);
+$("verkoper").addEventListener("input", tekenBetalen);
+$("verkoper").addEventListener("close", tekenOfferte);
+$("verkoperknop").addEventListener("click", () => {
+  $("inruilbedragveld").hidden = !staat.inruil; $("inruilauto").textContent = w("i_model"); tekenBetalen(); $("verkoper").showModal();
+});
+
+/* ---------- adres en kenteken opzoeken, net als in de offertemodule ---------- */
+let adresVraag = 0, rdwVraag = 0, rdwModel = "", rdwLaatst = "", rdwJaar = "";
+const adresMeld = (t) => { $("adresnoot").textContent = t; $("adresnoot").hidden = !t; };
+async function zoekAdres() {
+  const pc = w("k_postcode").replace(/\s/g, "").toUpperCase(), nr = w("k_huisnr"), mijn = ++adresVraag;
+  if (!/^\d{4}[A-Z]{2}$/.test(pc) || !nr) return;
+  try {
+    const res = await fetch("https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?fq=type:adres&rows=1&q=" + encodeURIComponent(pc + " " + nr));
+    const js = await res.json(), d = js.response && js.response.docs && js.response.docs[0];
+    if (mijn !== adresVraag) return;
+    if (!d || d.postcode !== pc) return adresMeld("Adres niet gevonden, vul straat en plaats zelf in.");
+    $("k_straat").value = d.straatnaam || ""; $("k_plaats").value = d.woonplaatsnaam || "";
+    $("k_postcode").value = pc.slice(0, 4) + " " + pc.slice(4); adresMeld("");
+  } catch (e) { if (mijn === adresVraag) adresMeld("Opzoeken lukt nu niet, vul straat en plaats zelf in."); }
+}
+["k_postcode", "k_huisnr"].forEach((id) => $(id).addEventListener("change", zoekAdres));
+let adresTimer = 0;
+["k_postcode", "k_huisnr"].forEach((id) => $(id).addEventListener("input", () => { clearTimeout(adresTimer); adresTimer = setTimeout(zoekAdres, 450); }));
+const netjes = (t) => t.split(" ").map((x) => /^[A-Z]{4,}!?$/.test(x) ? x[0] + x.slice(1).toLowerCase() : x).join(" ");
+async function zoekKenteken() {
+  const veld = $("i_kenteken"), kt = veld.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (kt === rdwLaatst) return;
+  const mijn = ++rdwVraag, noot = $("rdwnoot"); rdwLaatst = kt; rdwJaar = ""; noot.textContent = "";
+  if (w("i_model") === rdwModel) $("i_model").value = "";
+  rdwModel = "";
+  if (kt.length !== 6) return;
+  veld.value = plaat(kt); noot.textContent = "Zoeken bij de RDW";
+  try {
+    const res = await fetch("https://opendata.rdw.nl/resource/m9d7-ebf2.json?$select=merk,handelsbenaming,datum_eerste_toelating&kenteken=" + kt, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(res.status);
+    const rijen = await res.json();
+    if (mijn !== rdwVraag) return;
+    if (!rijen.length) { noot.textContent = "Kenteken niet gevonden. Vul merk en model zelf in."; return; }
+    const merk = (rijen[0].merk || "").trim(), type = (rijen[0].handelsbenaming || "").trim();
+    const naam = netjes((!type ? merk : type.toUpperCase().startsWith(merk.toUpperCase()) ? type : merk + " " + type).toUpperCase());
+    if (!w("i_model")) { $("i_model").value = naam; rdwModel = naam; }
+    rdwJaar = (rijen[0].datum_eerste_toelating || "").slice(0, 4);
+    noot.textContent = rdwJaar ? "Bouwjaar " + rdwJaar : "";
+    if (document.activeElement === veld) $("i_km").focus();
+  } catch (e) { if (mijn === rdwVraag) { rdwLaatst = ""; noot.textContent = "De RDW reageert niet. Vul merk en model zelf in."; } }
+}
+/* 119058 wordt tijdens het typen 119.058, de cursor blijft bij hetzelfde cijfer */
+$("i_km").addEventListener("input", (e) => {
+  const el = e.target, voor = el.value.slice(0, el.selectionStart).replace(/\D/g, "").length;
+  const cijfers = el.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 6);
+  el.value = cijfers.replace(/\B(?=(\d{3})+$)/g, ".");
+  let plek = 0, n = 0;
+  while (n < voor && plek < el.value.length) if (/\d/.test(el.value[plek++])) n++;
+  el.setSelectionRange(plek, plek);
+});
+["input", "change"].forEach((soort) => $("i_kenteken").addEventListener(soort, zoekKenteken));
+$("inhoud").addEventListener("click", (e) => {
+  const el = e.target.closest("button"); if (!el || el.closest(".aanzichten")) return;
+  const d = el.dataset;
+  if (d.wijzig) return naarStap(Number(d.wijzig), true);
+  if (d.actie === "offerte") return toonOfferte();
+  if (d.actie === "uitrusting") return toonUitrusting();
+  if (d.actie === "opnieuw") return $("opnieuw").showModal();
+  if (d.acc) wisselAcc(d.acc);
+  else if (d.banden20) { staat.banden20 = d.banden20; if (!staat.acc.velgen20) wisselAcc("velgen20"); }
+  else if (d.velgen19) kies19(d.velgen19);
+  else if (d.banden) staat.banden = staat.banden === d.banden ? "" : d.banden;
+  else if (d.actie === "black") { naarBlack(); return teken(false, "wijzig:Uiterlijk0") || $("stapkop").focus({ preventScroll: true }); }
+  else return;
+  teken(false, d.sleutel);
+});
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("dialog");
+  if (d && (e.target === d || e.target.closest("[data-sluit]"))) d.close();
+});
+$("opnieuwja").addEventListener("click", () => {
+  staat = beginStaat(); $("gegevens").reset(); $("inruilvelden").reset(); $("v_korting").value = $("i_bedrag").value = ""; rdwModel = rdwLaatst = rdwJaar = ""; rdwVraag++; $("rdwnoot").textContent = ""; adresMeld(""); zetVestiging(); $("opnieuw").close(); beeldSrc = ""; teken(true);
+});
+function zetVestiging() {
+  $("vestigingen").innerHTML = CONFIG.vestigingen.map((v, i) => optie("vestiging", v.id, !i, "", '<span class="naam">' + esc(v.naam) + "</span>")).join("");
+}
+
+/* ---------- offerteblad ---------- */
+const datum = (d) => d.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+const w = (id) => $(id).value.trim();
+/* AB123C wordt AB-123-C, 12ABCD wordt 12-AB-CD */
+const plaat = (t) => (t.toUpperCase().replace(/[^A-Z0-9]/g, "").match(/[A-Z]+|[0-9]+/g) || []).map((x) => x.length === 4 ? x.slice(0, 2) + "-" + x.slice(2) : x).join("-");
+function tekenOfferte() {
+  const r = regels(), u = vind(CONFIG.uitvoeringen, staat.k.uitvoering), l = vind(CONFIG.lakken, staat.k.lak);
+  const i = vind(CONFIG.interieurs, staat.k.interieur);
+  const vest = vind(CONFIG.vestigingen, (document.querySelector("input[name=vestiging]:checked") || {}).value) || CONFIG.vestigingen[0];
+  const vandaag = new Date(), geldig = new Date(vandaag.getTime() + CONFIG.geldigDagen * 864e5);
+  const nr = CONFIG.offertenummer, sub = totaal(), rk = som(CONFIG.rijklaar.map((x) => ({ prijs: x[1] })));
+  const extras = r.filter((x) => (x.groep === "uiterlijk" && x.prijs) || x.groep === "acc" || x.groep === "pakket");
+  const klant = [w("k_aanhef"), w("k_naam")].filter(Boolean).join(" ");
+  const voet = (blad) => '<div class="pf"><span>Offerte ' + esc(nr) + " · " + esc(CONFIG.model + " " + u.naam) + " · <b>" + esc(CONFIG.testregel) + "</b></span><span>Blad " + blad + " van 3</span></div>";
+  const merk = '<div class="merk"><img src="beeld/merk-byd-adg-kleur.svg" alt="BYD en ADG Groep"><div><span><b>Offerte</b>' + esc(nr) + "</span><span><b>Datum</b>" + datum(vandaag) + "</span><span><b>Geldig tot</b>" + datum(geldig) + "</span></div></div>";
+  const rijen = (paren) => '<table class="rijen2">' + paren.map((p) => "<tr><td>" + p[0] + "</td><td>" + p[1] + "</td></tr>").join("") + "</table>";
+  const bol = (f) => '<i class="bol" style="background-image:url(beeld/' + f + '.webp)"></i>';
+  const noot = fotoWijktAf(), km = bedragUit(w("i_km"));
+  const adres = [w("k_straat"), w("k_huisnr")].filter(Boolean).join(" "), plaats = [w("k_postcode"), w("k_plaats")].filter(Boolean).join(" ");
+  const aan = [w("k_bedrijf"), klant, adres, plaats, w("k_email"), w("k_tel")].filter(Boolean).map(esc);
+  if (aan.length) aan[0] = "<strong>" + aan[0] + "</strong>";
+
+  /* blad 1: het ontwerp. Eerst de auto, dan wat er gekozen is met foto, dan de gegevens van de auto. */
+  const tegels = [["int-" + i.id + "-1", "Interieur " + i.naam]];
+  if (isBlack()) tegels.push(["acc-velgen-20", "Black Edition"]);
+  const metFoto = {}, foto = (id, bestand, naam) => { if (tegels.length < 8) { metFoto[id] = 1; tegels.push([bestand, naam]); } };
+  CONFIG.accessoires.forEach((a) => { if (staat.acc[a.id]) foto(a.id, a.foto, a.naam.replace(", incl. montage", "")); });
+  if (staat.velgen19) foto("velgen19", CONFIG.velgen19.foto, CONFIG.velgen19.naam);
+  if (staat.banden) foto("banden", CONFIG.banden.foto, r.find((x) => x.id === "banden").naam.split(",")[0]);
+  CONFIG.los.forEach((a) => { if (staat.los[a.id]) foto(a.id, a.foto, a.naam.split(",")[0]); });
+  if (staat.pakket.mastercare) foto("mastercare", CONFIG.pakketFoto, "Mastercare Lakverzegeling");
+  const ook = r.filter((x) => (x.groep === "acc" || x.groep === "pakket") && !metFoto[x.id]).map((x) => x.naam);
+  if (staat.k.uiterlijk === "ontchroomd") ook.unshift("Ontchroomd");
+  const spec = (naam) => vind(CONFIG.specificaties.map((x) => ({ id: x[0], v: x })), naam).v[CONFIG.uitvoeringen.indexOf(u) + 1];
+  ["blad1", "blad2", "blad3"].forEach((id) => { $(id).className = "blad"; });
+  if (tegels.length === 1) tegels.push(["velg-" + l.id, "19 inch lichtmetalen velgen"]);
+  const n = tegels.length;
+  $("blad1").style.setProperty("--kol", n === 1 ? 3 : n <= 5 ? n : n === 6 ? 3 : 4);
+  $("blad1").style.setProperty("--ar", n === 2 ? "2/1" : "3/2");
+  $("blad1").innerHTML = '<div class="in">' + merk
+    + '<div class="foto"><img src="beeld/blad-' + l.id + "-" + fotoStand() + '.webp" alt="' + esc(CONFIG.model + " in " + l.naam) + '">' + (noot ? "<small>" + esc(noot) + "</small>" : "") + "</div>"
+    + '<div class="titel"><div><h2>' + esc(CONFIG.model) + "</h2><dl>" + paren(gekozen()) + "</dl></div>"
+    + (klant || w("k_bedrijf") ? '<div class="voor">Samengesteld voor<b>' + esc(klant || w("k_bedrijf")) + "</b></div>" : "") + "</div>"
+    + '<div class="grow"></div><div class="sec"><h3>Uw keuzes</h3><div class="tegels">' + tegels.map((d) => '<div><img src="beeld/' + d[0] + '.webp" alt=""><span>' + esc(d[1]) + "</span></div>").join("") + "</div>"
+    + (ook.length ? '<div class="ook">' + ook.map((x) => "<span>" + esc(x) + "</span>").join("") + "</div>" : "") + "</div>"
+    + '<div class="grow"></div><div class="sec"><h3>Gegevens van de auto</h3><div class="twee2">'
+    + rijen([["Uitvoering", esc(u.naam)], ["Kleur", bol("staalvlak-lak-" + l.id) + esc(l.naam)], ["Interieur", bol("staalvlak-int-" + i.id) + esc(i.naam)], ["Vermogen", esc(u.vermogen)], ["Aandrijving", esc(spec("Aandrijving"))], ["0 tot 100 km/u", esc(spec("0 tot 100 km/u"))]])
+    + rijen([["Elektrisch (WLTP)", esc(spec("Elektrische actieradius (WLTP)"))], ["Totaal bereik (WLTP)", esc(spec("Totale actieradius (WLTP)"))], ["Batterij", esc(u.batterij)], ["Trekgewicht geremd", esc(spec("Trekgewicht geremd"))], ["Bagageruimte", esc(spec("Bagageruimte"))]].concat(energielabel(u.id) ? [["Energielabel", energielabel(u.id)]] : []))
+    + '</div></div><div class="grow"></div>' + voet(1) + "</div>";
+
+  /* blad 2: de prijsopbouw in groepen, zoals in de offertemodule. Blad 3: inruil, eindbedrag en handtekening. */
+  const inruilOms = [["Kenteken", plaat(w("i_kenteken"))], ["Bouwjaar", rdwJaar], ["Kilometerstand", km && km.toLocaleString("nl-NL") + " km"]].filter((x) => x[1]);
+  const groep = (kop, lijst) => '<tr class="gk"><td colspan="2">' + kop + "</td></tr>" + lijst.map((x) => "<tr><td>" + esc(x[0]) + "</td><td>" + eurC(x[1]) + "</td></tr>").join("")
+    + (lijst.length > 1 ? '<tr class="gt"><td>Totaal ' + kop.charAt(0).toLowerCase() + kop.slice(1) + "</td><td>" + eurC(lijst.reduce((s, x) => s + x[1], 0)) + "</td></tr>" : "");
+  const inruilRij = !staat.inruil ? "" : "<tr><td>Inruil " + esc(w("i_model")) + inruilOms.map((x) => "<small>" + x[0] + " " + esc(x[1]) + "</small>").join("") + "</td><td>" + (inruil() ? eurC(-inruil()) : "Nog te bepalen") + "</td></tr>";
+  $("blad2").innerHTML = '<div class="in">' + merk
+    + '<div class="twee2" style="margin-top:9mm"><div><h3>Offerte voor</h3>' + (aan.join("<br>") || "Nog in te vullen") + "</div><div><h3>Uw dealer</h3><strong>" + esc(vest.naam) + "</strong><br>" + esc(vest.adres).replace(", ", "<br>") + "<br>" + esc(vest.tel) + (w("v_adviseur") ? "<br>" + esc(w("v_adviseur")) : "") + "</div></div>"
+    + '<div class="sec"><h3>Prijsopbouw</h3><table class="prijs"><tr class="kopr"><td>Omschrijving</td><td>Inclusief btw</td></tr>'
+    + groep("Auto", [[CONFIG.model + " " + u.naam, u.prijs - rk]].concat(l.prijs ? [["Kleur " + l.naam, l.prijs]] : []))
+    + (extras.length ? groep("Opties en accessoires", extras.map((x) => [x.offerte || x.naam, x.prijs])) : "")
+    + groep("Rijklaar maken en registratie", CONFIG.rijklaar)
+    + '<tr class="som"><td>Subtotaal</td><td>' + eurC(sub) + '</td></tr></table></div><div class="grow"></div>' + voet(2) + "</div>";
+
+  $("blad3").innerHTML = '<div class="in">' + merk
+    + '<div class="sec eind"><table class="prijs"><tr class="som"><td>Subtotaal</td><td>' + eurC(sub) + "</td></tr>"
+    + (korting() ? "<tr><td>Korting</td><td>" + eurC(-korting()) + "</td></tr>" : "") + inruilRij
+    + '</table><div class="kader"><div><div class="lbl">Toe te betalen</div><div>Inclusief btw</div></div><div class="amt">' + eurC(teBetalen()) + "</div></div></div>"
+    + '<div class="sec ruim breed2"><h3>Garantie</h3>' + rijen(CONFIG.garantie.map((g) => [esc(g[0]), esc(g[1])])) + "</div>"
+    + '<div class="sec ruim"><h3>Voorwaarden</h3><div class="kol">'
+    + "<h4>Koopovereenkomst</h4><p>Door ondertekening van deze offerte aanvaardt u het aanbod op blad 1, 2 en 3 en komt de koopovereenkomst tot stand. Deze offerte is geldig tot " + datum(geldig) + ".</p>"
+    + "<h4>Algemene voorwaarden</h4><p>Op deze overeenkomst zijn de BOVAG-voorwaarden van toepassing. De algemene voorwaarden zijn te raadplegen op de website van ADG Groep. Door ondertekening verklaart u deze voorwaarden te hebben ontvangen dan wel te hebben kunnen inzien, van de inhoud daarvan te hebben kennisgenomen en de toepasselijkheid daarvan te aanvaarden, alsmede in de gelegenheid te zijn gesteld het voertuig te bezichtigen.</p>"
+    + "<h4>Prijzen en voorbehoud</h4><p>Op deze offerte zijn alle geldende actievoorwaarden toegepast. Alle genoemde bedragen zijn inclusief btw. Prijzen conform prijslijst " + esc(CONFIG.model) + " " + esc(CONFIG.prijslijst) + ". Wijzigingen en typefouten voorbehouden.</p></div></div>"
+    + '<div class="grow"></div><div class="teken"><div><div><strong>Namens ' + esc(vest.naam) + "</strong>" + (w("v_adviseur") ? "<br>" + esc(w("v_adviseur")) : "") + '</div><div class="box">Datum en handtekening</div></div>'
+    + "<div><div><strong>" + (esc(klant) || "De klant") + '</strong></div><div class="box">Datum en handtekening</div></div></div>' + voet(3) + "</div>";
+  pasAan();
+}
+/* De autofoto is zo groot als het blad toelaat. Past het dan nog niet, dan komen de regels
+   dichter op elkaar en wordt de tekst in stapjes kleiner. Er wordt nooit iets afgesneden. */
+function pasAan() {
+  ["blad1", "blad2", "blad3"].forEach((id) => {
+    const b = $(id), inn = b.firstElementChild, past = () => inn.scrollHeight <= inn.clientHeight + 1;
+    b.style.setProperty("--s", 1); b.classList.remove("dicht");
+    const foto = () => { let h = 104; do b.style.setProperty("--fh", h + "mm"); while (!past() && (h -= 5) >= 74); };
+    foto();
+    if (!past()) { b.classList.add("dicht"); foto(); }
+    for (let s = .98; s > .68 && !past(); s -= .02) b.style.setProperty("--s", s.toFixed(2));
+  });
+}
+function schaalVellen() {
+  const z = Math.min(1, (window.innerWidth - 24) / 794);
+  $("vellen").style.zoom = z;
+}
+function toonOfferte() {
+  staat.scherm = "offerte"; staat.pakketGezien = true;
+  document.querySelector("header").hidden = $("inhoud").hidden = $("balk").hidden = true;
+  $("offerte").hidden = false; $("toast").classList.remove("zicht");
+  schaalVellen(); tekenOfferte();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pasAan);
+  window.scrollTo(0, 0); $("terug").focus({ preventScroll: true });
+}
+$("terug").addEventListener("click", () => {
+  staat.scherm = "stappen";
+  document.querySelector("header").hidden = $("inhoud").hidden = $("balk").hidden = false;
+  $("offerte").hidden = true; teken(true);
+});
+$("print").addEventListener("click", () => window.print());
+window.addEventListener("resize", () => { if (staat.scherm === "offerte") schaalVellen(); });
+
+if (location.pathname.startsWith("/samenstellen")) $("terugmodule").hidden = false;
+zetVestiging();
+/* vanuit de offertemodule geopend: de ingelogde verkoper en zijn vestiging staan alvast goed */
+try {
+  const vk = JSON.parse(sessionStorage.getItem("samenstellen_verkoper") || "null");
+  if (vk) {
+    $("v_adviseur").value = vk.naam || "";
+    document.querySelectorAll("input[name=vestiging]").forEach((x) => { if (vk.vestiging && vind(CONFIG.vestigingen, x.value).naam.includes(vk.vestiging)) x.checked = true; });
+  }
+} catch (e) { /* dan vult de verkoper het zelf in */ }
+teken(false);
+window.addEventListener("load", laadVooruit);
+/* voor de controle met een testscript */
+window.SEALU = { CONFIG, get staat() { return staat; }, regels, totaal, teBetalen, teken, kiesUiterlijk, wisselAcc, kies19, naarBlack, voorstelNodig, autoAanzichten, autoPad, fotoStand, toonOfferte, naarStap };
+})();
+</script>
+</body>
+</html>
